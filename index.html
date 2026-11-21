@@ -124,11 +124,23 @@ section{padding:clamp(72px,10vw,128px) 0}
 .way p{color:#b4cdc9;margin-top:10px;max-width:34ch}
 .way.big p{font-size:1.1rem;max-width:44ch;margin-top:0}
 /* ---------- Workshop: one plane, eight paint jobs ---------- */
-.shop-sec{background:var(--paper);color:var(--ink);overflow:hidden}
-.shop-sec .intro p{color:#55615f}
-.paints{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,28px) clamp(8px,2vw,24px)}
-.paints img{width:100%;height:auto;filter:drop-shadow(0 14px 8px rgba(28,37,38,.22));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.paints img:hover{transform:translateY(-8px) rotate(-3deg)}
+.shop-sec{position:relative;background:#241b15;color:var(--ink);padding:0;overflow:hidden}
+.bench{position:relative;min-height:min(92vh,860px);display:flex;align-items:center}
+.bench .view{position:absolute;inset:0}
+.bench .view img{position:absolute;top:0;right:0;width:76%;height:100%;object-fit:cover;object-position:42% 55%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.card{position:relative;z-index:1;width:min(420px,100%);background:var(--paper);padding:30px 28px 26px;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.card h2{font-size:clamp(2.3rem,4.4vw,3.4rem)}
+.card>p{color:#55615f;margin-top:10px;font-size:.98rem}
+.opt{border-top:1px solid #e0d2b8;margin-top:18px;padding-top:14px}
+.opt h3{font:700 .95rem/1 var(--body);margin-bottom:10px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(28,37,38,.2);cursor:pointer;padding:0;background:var(--c)}
+.sw button[aria-checked="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 .9rem/1 var(--body);color:var(--ink);background:transparent;border:1.5px solid #d4c29f;border-radius:999px;padding:9px 13px;cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sw button:focus-visible,.seg button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.card .more{font-size:.9rem;color:#55615f;margin-top:16px}
 
 /* ---------- How you fly ---------- */
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px)}
@@ -156,7 +168,11 @@ footer{margin-top:80px;font-size:.9rem;color:#6f8c88}
 }
 @media (max-width:640px){
   .ways{grid-template-columns:1fr}
-  .paints{grid-template-columns:repeat(2,1fr)}
+  .bench{display:block;min-height:0}
+  .bench .view{position:relative;aspect-ratio:4/3}
+  .bench .view img{width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 55%}
+  .bench .wrap{padding:0}
+  .card{width:100%;border-radius:0}
   .shelf{--cols:2}
   .reel{grid-template-columns:1fr}
   .hero .bg{background-position:72% 40%}
@@ -256,21 +272,35 @@ footer{margin-top:80px;font-size:.9rem;color:#6f8c88}
   </div>
 </section>
 
-<section class="shop-sec">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Make it yours in the workshop</h2>
-      <p>New paint, props, wings, skis, ballast and toy weapons: BB pellets, suction darts, staples and paint bombs.</p>
-    </div>
-    <div class="paints" aria-label="Humpy in eight paint jobs">
-      <img src="img/paint-factory.webp" alt="Humpy painted factory" width="360" height="292" loading="lazy">
-      <img src="img/paint-red.webp" alt="Humpy painted red" width="360" height="292" loading="lazy">
-      <img src="img/paint-blue.webp" alt="Humpy painted blue" width="360" height="292" loading="lazy">
-      <img src="img/paint-yellow.webp" alt="Humpy painted yellow" width="360" height="292" loading="lazy">
-      <img src="img/paint-green.webp" alt="Humpy painted green" width="360" height="292" loading="lazy">
-      <img src="img/paint-lilac.webp" alt="Humpy painted lilac" width="360" height="292" loading="lazy">
-      <img src="img/paint-orange.webp" alt="Humpy painted orange" width="360" height="292" loading="lazy">
-      <img src="img/paint-white.webp" alt="Humpy painted white" width="360" height="292" loading="lazy">
+<section class="shop-sec" aria-label="Workshop">
+  <div class="bench">
+    <div class="view"><img id="benchImg" src="img/shop/factory-std-wheels.webp" alt="Humpy on the workshop cutting mat" width="1440" height="900" loading="lazy"></div>
+    <div class="wrap">
+      <div class="card">
+        <h2>Make it yours in the workshop</h2>
+        <p>Every part changes how it flies. Try a few.</p>
+        <div class="opt"><h3>Paint</h3><div class="sw" role="radiogroup" aria-label="Paint" data-k="paint">
+          <button role="radio" data-paint="factory" aria-checked="true" aria-label="Factory" title="Factory" style="--c:conic-gradient(#8a7a4a 0 25%,#c8402e 0 50%,#e8dcc0 0 75%,#2b4f8e 0)"></button>
+          <button role="radio" data-paint="red" aria-checked="false" aria-label="Red" title="Red" style="--c:#c83428"></button>
+          <button role="radio" data-paint="blue" aria-checked="false" aria-label="Blue" title="Blue" style="--c:#2f6ec8"></button>
+          <button role="radio" data-paint="yellow" aria-checked="false" aria-label="Yellow" title="Yellow" style="--c:#eebe2e"></button>
+          <button role="radio" data-paint="green" aria-checked="false" aria-label="Green" title="Green" style="--c:#468c46"></button>
+          <button role="radio" data-paint="lilac" aria-checked="false" aria-label="Lilac" title="Lilac" style="--c:#9650c8"></button>
+          <button role="radio" data-paint="orange" aria-checked="false" aria-label="Orange" title="Orange" style="--c:#eb7828"></button>
+          <button role="radio" data-paint="white" aria-checked="false" aria-label="White" title="White" style="--c:#ece6d6"></button>
+        </div></div>
+        <div class="opt"><h3>Propeller</h3><div class="seg" role="radiogroup" aria-label="Propeller" data-k="prop">
+          <button role="radio" data-prop="std" aria-checked="true">Stock</button>
+          <button role="radio" data-prop="long2" aria-checked="false">2 blades, long pitch</button>
+          <button role="radio" data-prop="short4" aria-checked="false">4 blades, short pitch</button>
+        </div></div>
+        <div class="opt"><h3>Landing gear</h3><div class="seg" role="radiogroup" aria-label="Landing gear" data-k="gear">
+          <button role="radio" data-gear="wheels" aria-checked="true">Rubber wheels</button>
+          <button role="radio" data-gear="skis" aria-checked="false">Skis</button>
+          <button role="radio" data-gear="belly" aria-checked="false">Smooth belly</button>
+        </div></div>
+        <p class="more">Also paper or tin wings, lead ballast and toy weapons: BB pellets, suction darts, staples and paint bombs.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -330,6 +360,20 @@ footer{margin-top:80px;font-size:.9rem;color:#6f8c88}
       ln.setAttribute('x1',tail[0]);ln.setAttribute('y1',tail[1]);ln.setAttribute('x2',q[0]);ln.setAttribute('y2',q[1]);
       if(!reduce)requestAnimationFrame(frame);}
     if(reduce){T0=0;frame(9000);}else requestAnimationFrame(frame);
+  }
+  // workshop preview: pick paint, prop and gear, swap in the pre-rendered view once it has loaded
+  var bench=document.getElementById('benchImg');
+  if(bench){
+    var st={paint:'factory',prop:'std',gear:'wheels'},want='';
+    function src(o){return 'img/shop/'+o.paint+'-'+o.prop+'-'+o.gear+'.webp';}
+    function show(){var u=src(st);want=u;var im=new Image();im.onload=function(){if(want===u)bench.src=u;};im.src=u;}
+    document.querySelectorAll('.card [role=radiogroup]').forEach(function(g){
+      var k=g.dataset.k;
+      g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+        g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false');});
+        st[k]=b.dataset[k];show();});
+      g.addEventListener('mouseover',function(e){var b=e.target.closest('button');if(!b)return;var o=Object.assign({},st);o[k]=b.dataset[k];new Image().src=src(o);});
+    });
   }
   // clips: play on hover (mouse), tap (touch) or Enter/Space (keyboard)
   var hover=matchMedia('(hover:hover)').matches;
