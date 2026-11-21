@@ -112,13 +112,11 @@ section{padding:clamp(72px,10vw,128px) 0}
 .toy:hover img{transform:translateY(-10px) rotate(-4deg)}
 .toy h3{font:900 clamp(1.7rem,2.8vw,2.3rem)/1 var(--display);margin-top:20px}
 
-/* ---------- Paint jobs: a hint of the workshop ---------- */
-.paint-sec{background:var(--wains);overflow:hidden}
-.lineup{display:flex;align-items:center;margin:0 -2%}
-.lineup img{flex:1 1 0;min-width:0;margin:0 -1.6%;filter:drop-shadow(0 16px 12px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.lineup img:nth-child(even){transform:translateY(18%)}
-.lineup img:hover{transform:translateY(-8%) rotate(-5deg)}
-.lineup img:nth-child(even):hover{transform:translateY(10%) rotate(-5deg)}
+/* ---------- Workshop: one still of the model table, cycling paint jobs ---------- */
+.shop-sec{background:var(--wains)}
+.bench{position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:4px;background:#2a211b;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.bench img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.2s ease}
+.bench img.on{opacity:1}
 
 /* ---------- End ---------- */
 .end{text-align:center;padding:clamp(80px,12vw,150px) 0 40px;border-top:1px solid #23484b}
@@ -132,12 +130,12 @@ footer{margin-top:80px;font-size:.9rem;color:#6f8c88}
   .intro{grid-template-columns:1fr}
   .rooms{grid-template-columns:repeat(2,1fr)}
   .shelf{--cols:3}
-  .lineup{flex-wrap:wrap;margin:0}
-  .lineup img{flex:0 0 25%;margin:0}
 }
 @media (max-width:640px){
   .shelf{--cols:2}
   .reel{grid-template-columns:1fr}
+  .bench{aspect-ratio:4/3}
+  .bench img{object-position:32% 50%}
   .hero .bg{background-position:72% 40%}
 }
 @media (prefers-reduced-motion:reduce){
@@ -216,20 +214,17 @@ footer{margin-top:80px;font-size:.9rem;color:#6f8c88}
   </div>
 </section>
 
-<section class="paint-sec">
+<section class="shop-sec">
   <div class="wrap">
     <div class="intro">
       <h2>Make it yours</h2>
     </div>
-    <div class="lineup">
-      <img src="img/paint-factory.webp" alt="Humpy in factory colours" width="360" height="292" loading="lazy">
-      <img src="img/paint-red.webp" alt="Humpy in red" width="360" height="292" loading="lazy">
-      <img src="img/paint-blue.webp" alt="Humpy in blue" width="360" height="292" loading="lazy">
-      <img src="img/paint-yellow.webp" alt="Humpy in yellow" width="360" height="292" loading="lazy">
-      <img src="img/paint-green.webp" alt="Humpy in green" width="360" height="292" loading="lazy">
-      <img src="img/paint-lilac.webp" alt="Humpy in lilac" width="360" height="292" loading="lazy">
-      <img src="img/paint-orange.webp" alt="Humpy in orange" width="360" height="292" loading="lazy">
-      <img src="img/paint-white.webp" alt="Humpy in white" width="360" height="292" loading="lazy">
+    <div class="bench">
+      <img src="img/workshop-factory.webp" alt="Humpy in factory colours on the model table in the workshop" width="1920" height="960" loading="lazy" class=on>
+      <img src="img/workshop-red.webp" alt="" width="1920" height="960" loading="lazy">
+      <img src="img/workshop-blue.webp" alt="" width="1920" height="960" loading="lazy">
+      <img src="img/workshop-yellow.webp" alt="" width="1920" height="960" loading="lazy">
+      <img src="img/workshop-green.webp" alt="" width="1920" height="960" loading="lazy">
     </div>
   </div>
 </section>
@@ -275,6 +270,10 @@ footer{margin-top:80px;font-size:.9rem;color:#6f8c88}
       if(!reduce)requestAnimationFrame(frame);}
     if(reduce){T0=0;frame(9000);}else requestAnimationFrame(frame);
   }
+  // workshop: cross-fade through a few paint jobs on the same view
+  var shop=document.querySelectorAll('.bench img');
+  if(shop.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var k=0;setInterval(function(){var n=(k+1)%shop.length;if(!shop[n].complete)return;shop[k].classList.remove('on');shop[n].classList.add('on');k=n;},2800);}
   // clips: play on hover (mouse), tap (touch) or Enter/Space (keyboard)
   var hover=matchMedia('(hover:hover)').matches;
   document.querySelectorAll('[data-clip]').forEach(function(f){
