@@ -65,7 +65,7 @@ h2{font-size:clamp(2.5rem,6.4vw,5.25rem);line-height:.98;text-wrap:balance}
 
 /* ---------- The lid ---------- */
 .lid{position:relative;min-height:100svh;display:flex;flex-direction:column;background:#0e1d1e;overflow:hidden;isolation:isolate}
-.lid .art{position:absolute;inset:0;z-index:-2;background:url(img/hero.jpg) 68% 30%/cover no-repeat;transform-origin:70% 40%;animation:settle 2.6s var(--ease) both}
+.lid .art{position:absolute;inset:0;z-index:-2;background:url(img/hero.jpg) 62% 40%/cover no-repeat;transform-origin:62% 45%;animation:settle 2.6s var(--ease) both}
 .lid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,29,30,.6) 0,rgba(14,29,30,0) 20%,rgba(14,29,30,0) 42%,rgba(14,29,30,.78) 82%,rgba(14,29,30,.9) 100%)}
 @keyframes settle{from{transform:scale(1.14);filter:brightness(.35)}to{transform:none;filter:none}}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
@@ -78,13 +78,11 @@ h2{font-size:clamp(2.5rem,6.4vw,5.25rem);line-height:.98;text-wrap:balance}
 .bar nav a:hover::after{transform:scaleX(1)}
 .bar .btn{font-size:1rem;padding:13px 18px}
 .lid .in{margin-top:auto;padding:0 var(--m) clamp(120px,17vh,190px);width:100%;max-width:1320px;margin-left:auto;margin-right:auto;position:relative;z-index:2}
-h1{font-size:clamp(4.4rem,14.5vw,12.4rem);line-height:.82;text-shadow:.035em .035em 0 var(--red);animation:rise 1.1s .45s var(--ease) both}
+h1{font-size:clamp(4.4rem,11.2vw,9.8rem);line-height:.82;text-shadow:.035em .035em 0 var(--red);animation:rise 1.1s .45s var(--ease) both}
 h1 span{display:block}
 h1 span+span{padding-left:.42em}
 .pitch{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:clamp(22px,3vw,40px);animation:rise 1.1s .7s var(--ease) both}
 .pitch p{font:600 clamp(1.25rem,2.3vw,1.75rem)/1.2 var(--text);margin-right:8px}
-/* the price-sticker of the box: a twelve-point seal */
-.seal{position:absolute;right:var(--m);top:clamp(96px,16vh,170px);width:clamp(108px,12vw,168px);aspect-ratio:1;display:grid;place-items:center;text-align:center;background:var(--red);color:var(--paper);font:400 clamp(1.15rem,1.9vw,1.75rem)/.95 var(--display);rotate:12deg;
   clip-path:polygon(50% 0,61% 9%,75% 7%,80% 20%,93% 25%,91% 39%,100% 50%,91% 61%,93% 75%,80% 80%,75% 93%,61% 91%,50% 100%,39% 91%,25% 93%,20% 80%,7% 75%,9% 61%,0 50%,9% 39%,7% 25%,20% 20%,25% 7%,39% 9%);
   animation:stamp .7s 1.5s var(--ease) both}
 @keyframes stamp{from{opacity:0;scale:1.9;rotate:-20deg}to{opacity:1;scale:1;rotate:12deg}}
@@ -93,7 +91,7 @@ h1 span+span{padding-left:.42em}
 .side ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(14px,2.4vw,32px);max-width:1320px;margin:0 auto;padding:0 var(--m)}
 .side li{display:flex;align-items:baseline;gap:14px;padding:16px 0 18px}
 .side b{font:400 clamp(2.2rem,4.4vw,3.6rem)/.9 var(--display)}
-.side span{font:600 clamp(1rem,1.5vw,1.25rem)/1.15 var(--text)}
+.side span{font:800 clamp(1.05rem,1.9vw,1.6rem)/1.15 var(--text)}
 /* the Duckling tows the banner across the lid, flown by a small script */
 .tow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .tow .pl,.tow .ban{position:absolute;left:0;top:0;will-change:transform}
@@ -138,7 +136,6 @@ h1 span+span{padding-left:.42em}
 .kit .tag{display:block;flex:1;background:var(--ink);color:var(--paper);padding:12px 14px 14px}
 .kit .tag b{display:block;font:400 clamp(1.45rem,4.6vw,1.9rem)/1 var(--display)}
 .kit .tag span{display:block;font-size:1rem;line-height:1.25;margin-top:6px}
-.kit .more{display:none}
 .era li:last-child:nth-child(odd){grid-column:1/-1}
 .era li:last-child:nth-child(odd) .pic{aspect-ratio:5/2}
 .stage{display:none}
@@ -160,46 +157,30 @@ h1 span+span{padding-left:.42em}
 .sheet svg{position:absolute;inset:0;width:100%;height:100%}
 .sheet line{stroke:var(--paper);stroke-width:2;vector-effect:non-scaling-stroke}
 .dot{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(28,37,38,.55)}
-.chips li{position:absolute;left:var(--l);top:var(--t);width:var(--w,min(21%,250px));background:var(--paper);color:var(--ink);padding:11px 14px 13px}
-.chips b{display:block;font:400 clamp(1.1rem,1.55vw,1.45rem)/1 var(--display)}
-.chips span{display:block;font-size:clamp(.94rem,1.1vw,1.02rem);line-height:1.25;margin-top:5px}
+.chips li{position:absolute;left:var(--l);top:var(--t);translate:var(--a);white-space:nowrap;background:var(--paper);color:var(--ink);padding:9px 14px 11px}
+.chips b{display:block;font:400 clamp(1.15rem,1.7vw,1.6rem)/1 var(--display)}
 .js .sheet .dot,.js .sheet .chips li,.js .sheet line{opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i)*90ms + 200ms)}
 .js .sheet .chips li{transform:translateY(12px)}
 .js .sheet.in .dot,.js .sheet.in .chips li,.js .sheet.in line{opacity:1;transform:none}
-.looks{display:grid;grid-template-columns:repeat(3,1fr) minmax(0,1.15fr);gap:clamp(10px,1.3vw,16px);margin-top:clamp(10px,1.3vw,16px);align-items:stretch}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.3vw,16px);margin-top:clamp(10px,1.3vw,16px);align-items:stretch}
 .looks figure{position:relative;background:var(--ink);display:flex;flex-direction:column}
 .looks img{width:100%;aspect-ratio:8/5;object-fit:cover}
 .looks figcaption{background:var(--ink);color:var(--paper);font-size:1rem;line-height:1.25;padding:10px 12px 12px}
-.looks .note{background:var(--brass);color:var(--ink);padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;justify-content:center}
-.looks .note b{font:400 clamp(1.5rem,2.3vw,2.1rem)/1.02 var(--display)}
-.looks .note p{margin-top:10px;font-size:1.05rem;line-height:1.35}
 
 /* ---------- The back of the box: modes ---------- */
 .back{background:var(--brass);color:var(--ink)}
 .back .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .back h2{margin-bottom:clamp(22px,3vw,40px)}
-.menu li{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:baseline;gap:0 10px;padding:9px 0}
-.menu b{font:400 clamp(1.5rem,2.5vw,2.15rem)/1.05 var(--display)}
-.menu i{border-bottom:4px dotted currentColor;opacity:.45;transform:translateY(-6px)}
-.menu span{font-size:1.05rem;line-height:1.25;text-align:right;max-width:32ch}
+.menu li{padding:5px 0}
+.menu b{font:400 clamp(1.9rem,3.5vw,3.1rem)/1.05 var(--display)}
 .back .pic{position:relative}
 .back .pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.back h3{font:400 clamp(1.5rem,2.5vw,2.15rem)/1.05 var(--display);margin:clamp(30px,4vw,52px) 0 12px}
-.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.feel li{background:var(--ink);color:var(--paper);padding:14px 16px 16px}
-.feel b{display:block;font:800 1.2rem/1.1 var(--text)}
-.feel span{display:block;font-size:1rem;line-height:1.3;margin-top:6px}
-.pads{margin-top:16px;font-weight:600}
+.pads{margin-top:18px;font:600 clamp(1.1rem,1.5vw,1.3rem)/1.35 var(--text)}
 
 /* ---------- The reply card ---------- */
 .end{position:relative;overflow:hidden;padding-bottom:0}
-.end .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
-.end h2{padding-bottom:clamp(60px,8vw,120px)}
-.card{background:var(--paper);color:var(--ink);padding:clamp(26px,3.6vw,52px);rotate:-2deg;translate:0 26px;text-align:center}
-.card p{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.35;max-width:26ch;margin:0 auto}
-.card .btn{display:block;margin-top:26px;background:var(--ink);color:var(--paper);border-radius:0;padding:20px}
-.card .btn:hover{background:var(--red)}
-.card small{display:block;margin-top:14px;font-size:1rem}
+.end .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-bottom:clamp(60px,8vw,120px)}
+.end .btn{justify-self:start;font-size:clamp(1.2rem,1.8vw,1.5rem);padding:20px 34px}
 footer{position:relative;background:#0f2425;padding:clamp(60px,8vw,110px) 0 28px}
 footer .name{font:400 clamp(3.2rem,12.3vw,11.6rem)/.85 var(--display);color:var(--wains);white-space:nowrap}
 footer .fine{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:1rem;color:var(--soft)}
@@ -241,36 +222,26 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
   .room:first-child{grid-row:auto}
   .back .cols,.end .cols{grid-template-columns:1fr}
   .end h2{padding-bottom:0}
-  .looks{grid-template-columns:repeat(3,1fr)}
-  .looks .note{grid-column:1/-1}
   .bar nav{display:none}
 }
 @media (max-width:860px){
   /* the callouts leave the picture and become the parts list under it */
   .sheet svg{display:none}
-  .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-  .chips li{position:static;width:auto}
-  .chips li:last-child:nth-child(odd){grid-column:1/-1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips li{position:static;translate:none}
 }
 @media (max-width:640px){
   .reel{grid-template-columns:1fr}
   .lid .art{background-size:auto 82%;background-position:76% 0}
   .lid::after{background:linear-gradient(180deg,rgba(14,29,30,.6) 0,rgba(14,29,30,0) 16%,rgba(14,29,30,0) 44%,rgba(14,29,30,.86) 66%,#0e1d1e 80%)}
   .side li{flex-direction:column;gap:2px;padding:12px 0 14px}
-  .seal{top:84px}
   .sheet .pic{aspect-ratio:4/3}
   .sheet .pic>img{object-position:44% 50%}
   .dot{display:none}
-  .looks{grid-template-columns:1fr 1fr}
-  .looks figure:nth-of-type(3){display:none}
-  .menu li{grid-template-columns:1fr;gap:2px;padding:10px 0}
-  .menu i{display:none}
-  .menu span{text-align:left;max-width:none}
-  .feel{grid-template-columns:1fr}
   .bar .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .lid .art,h1,.pitch,.seal,.tow b{animation:none}
+  .lid .art,h1,.pitch,.tow b{animation:none}
   html{scroll-behavior:auto}
   .js .rv,.js .sheet .dot,.js .sheet .chips li,.js .sheet line{opacity:1;transform:none;transition:none}
   .frame img,.kit .pic img,.stage img{transition:none}
@@ -280,7 +251,7 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
 <body>
 
 <header class="lid">
-  <div class="art" role="img" aria-label="In-game picture: a toy jet and a toy biplane fly past the living-room window"></div>
+  <div class="art" role="img" aria-label="In-game picture: a toy biplane chases a red triplane past the living-room window"></div>
   <div class="bar">
     <a class="mark" href="#top" aria-label="Lounge Aces, top of the page">Lounge Aces</a>
     <nav aria-label="Sections"><a href="#planes">Planes</a><a href="#rooms">Rooms</a><a href="#workshop">Workshop</a><a href="#modes">Modes</a></nav>
@@ -290,12 +261,11 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
     <h1><span>Lounge</span><span>Aces</span></h1>
     <div class="pitch"><p>Toy dogfights in your living room.</p><a class="btn" href="mailto:contact@loungeaces.com?subject=Tell%20me%20when%20Lounge%20Aces%20flies">Tell me when it flies</a></div>
   </div>
-  <div class="seal" aria-label="Coming soon">Coming<br>soon</div>
   <div class="tow" aria-hidden="true"><svg><line/></svg><div class="ban"><b>Coming soon</b></div><div class="pl"><i></i></div></div>
   <div class="side"><ul>
-    <li><b>12</b><span>toy planes, from biplanes to jets</span></li>
-    <li><b>9</b><span>rooms to fight over</span></li>
-    <li><b>7</b><span>ways to play</span></li>
+    <li><b>12</b><span>planes</span></li>
+    <li><b>9</b><span>rooms</span></li>
+    <li><b>7</b><span>modes</span></li>
   </ul></div>
 </header>
 
@@ -319,28 +289,28 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
 
 <section class="fleet" id="planes">
   <div class="wrap">
-    <div class="head"><h2 class="rv">Twelve toys, four eras</h2><p class="rv" style="--i:1">Every one has its own flight model, from a trainer that refuses to spin to a jet with an afterburner.</p></div>
+    <div class="head"><h2 class="rv">Twelve toys, four eras</h2></div>
     <div class="book">
       <div class="list">
         <div class="era e1 rv"><h3>Great War</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/humpy.webp" alt="Humpy, a toy biplane with a red cowling" width="760" height="609" loading="lazy"></span><span class="tag"><b>Humpy</b><span>WWI biplane</span></span><span class="more">Fast and twitchy. Turns right like nothing else, and spins if you pull carelessly.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/redwing.webp" alt="Redwing, a red toy triplane" width="753" height="602" loading="lazy"></span><span class="tag"><b>Redwing</b><span>WWI triplane</span></span><span class="more">The aces' red triplane. Slower, but it climbs and turns on a coaster.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/gooney.webp" alt="Gooney, a toy biplane in plain plywood" width="686" height="568" loading="lazy"></span><span class="tag"><b>Gooney</b><span>Plywood biplane</span></span><span class="more">Steady and honest, quick in a dive, wider in the tight turn.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/walrus.webp" alt="Walrus, a big twin-engine toy biplane with a walrus face" width="760" height="386" loading="lazy"></span><span class="tag"><b>Walrus</b><span>Twin-engine bomber</span></span><span class="more">Two pusher propellers and a lot of wing. Big, slow and gentle.</span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/humpy.webp" alt="Humpy, a toy biplane with a red cowling" width="760" height="609" loading="lazy"></span><span class="tag"><b>Humpy</b><span>Biplane</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/redwing.webp" alt="Redwing, a red toy triplane" width="753" height="602" loading="lazy"></span><span class="tag"><b>Redwing</b><span>Triplane</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/gooney.webp" alt="Gooney, a toy biplane in plain plywood" width="686" height="568" loading="lazy"></span><span class="tag"><b>Gooney</b><span>Biplane</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/walrus.webp" alt="Walrus, a big twin-engine toy biplane with a walrus face" width="760" height="386" loading="lazy"></span><span class="tag"><b>Walrus</b><span>Bomber</span></span></button></li>
         </ul></div>
         <div class="era e2 rv"><h3>Flying school and the thirties</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/duckling.webp" alt="Duckling, a yellow high-wing toy plane" width="760" height="326" loading="lazy"></span><span class="tag"><b>Duckling</b><span>High-wing trainer</span></span><span class="more">Slow, kind and almost impossible to spin. The one to learn landings on the furniture.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/bumblebee.webp" alt="Bumblebee, a stubby yellow and black toy racer" width="662" height="489" loading="lazy"></span><span class="tag"><b>Bumblebee</b><span>1930s air racer</span></span><span class="more">A barrel with an engine and two short wings. Fast, and it stalls without warning.</span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/duckling.webp" alt="Duckling, a yellow high-wing toy plane" width="760" height="326" loading="lazy"></span><span class="tag"><b>Duckling</b><span>Trainer</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/bumblebee.webp" alt="Bumblebee, a stubby yellow and black toy racer" width="662" height="489" loading="lazy"></span><span class="tag"><b>Bumblebee</b><span>Air racer</span></span></button></li>
         </ul></div>
         <div class="era e3 rv"><h3>Second World War</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/pony.webp" alt="Pony, a silver toy fighter with a red nose" width="652" height="517" loading="lazy"></span><span class="tag"><b>Pony</b><span>WWII fighter</span></span><span class="more">Very fast. Go easy on the throttle and keep the turns wide.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/seagull.webp" alt="Seagull, a blue toy fighter with gull wings" width="666" height="489" loading="lazy"></span><span class="tag"><b>Seagull</b><span>Gull-wing naval fighter</span></span><span class="more">A nose so long you can't see ahead on the ground, so look out of the sides.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/swallow.webp" alt="Swallow, a green toy fighter with elliptical wings" width="649" height="424" loading="lazy"></span><span class="tag"><b>Swallow</b><span>Elliptical-wing fighter</span></span><span class="more">Turns tight and forgives a lot. The landing gear is narrow: slow and straight on the ground.</span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/pony.webp" alt="Pony, a silver toy fighter with a red nose" width="652" height="517" loading="lazy"></span><span class="tag"><b>Pony</b><span>Fighter</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/seagull.webp" alt="Seagull, a blue toy fighter with gull wings" width="666" height="489" loading="lazy"></span><span class="tag"><b>Seagull</b><span>Naval fighter</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/swallow.webp" alt="Swallow, a green toy fighter with elliptical wings" width="649" height="424" loading="lazy"></span><span class="tag"><b>Swallow</b><span>Fighter</span></span></button></li>
         </ul></div>
         <div class="era e4 rv"><h3>Jets</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/alleycat.webp" alt="Alleycat, a white toy jet with twin red tails" width="760" height="443" loading="lazy"></span><span class="tag"><b>Alleycat</b><span>Swing-wing jet</span></span><span class="more">Two engines, two tails and wings that sweep back.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/horsefly.webp" alt="Horsefly, a grey toy jet with orange tails" width="760" height="440" loading="lazy"></span><span class="tag"><b>Horsefly</b><span>Twin-tail jet</span></span><span class="more">Canted tails and missile rails on the wingtips.</span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/rattler.webp" alt="Rattler, a small white toy jet with a bubble canopy" width="757" height="561" loading="lazy"></span><span class="tag"><b>Rattler</b><span>Light jet fighter</span></span><span class="more">One engine and a bubble canopy. The most agile of the jets.</span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/alleycat.webp" alt="Alleycat, a white toy jet with twin red tails" width="760" height="443" loading="lazy"></span><span class="tag"><b>Alleycat</b><span>Swing-wing jet</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/horsefly.webp" alt="Horsefly, a grey toy jet with orange tails" width="760" height="440" loading="lazy"></span><span class="tag"><b>Horsefly</b><span>Twin-tail jet</span></span></button></li>
+          <li class="kit"><button type="button"><span class="pic"><img src="img/rattler.webp" alt="Rattler, a small white toy jet with a bubble canopy" width="757" height="561" loading="lazy"></span><span class="tag"><b>Rattler</b><span>Light jet fighter</span></span></button></li>
         </ul></div>
       </div>
       <div class="stage era e1" aria-hidden="true"></div>
@@ -367,7 +337,7 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
 
 <section class="shop" id="workshop">
   <div class="wrap">
-    <div class="head"><h2 class="rv">Build it your way</h2><p class="rv" style="--i:1">Every plane goes on the model table first. What you bolt on changes how it flies.</p></div>
+    <div class="head"><h2 class="rv">Build it your way</h2></div>
     <div class="sheet" data-sheet>
       <div class="pic">
         <img src="img/workshop.webp" alt="A Humpy on the workshop cutting mat, repainted blue and yellow, with a star decal, a number 7, skis, a four-blade propeller, a wind-up key and a pennant" width="1920" height="1200" loading="lazy">
@@ -383,20 +353,19 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
         <i class="dot" style="--x:36.3%;--y:51.3%;--i:0"></i><i class="dot" style="--x:42.5%;--y:29%;--i:1"></i><i class="dot" style="--x:55%;--y:16.9%;--i:2"></i><i class="dot" style="--x:64.4%;--y:28.1%;--i:3"></i><i class="dot" style="--x:74.4%;--y:30%;--i:4"></i><i class="dot" style="--x:75.6%;--y:48.8%;--i:5"></i><i class="dot" style="--x:55%;--y:83.8%;--i:6"></i>
       </div>
       <ul class="chips">
-        <li style="--l:1.5%;--t:55%;--i:0"><b>Propeller</b><span>Two long blades for speed, four short ones for climb, or a nitro mix.</span></li>
-        <li style="--l:1.5%;--t:23%;--i:1"><b>Guns</b><span>BBs, double staples, sucker darts, paint bombs and tacks.</span></li>
-        <li style="--l:25.5%;--t:2.5%;--i:2"><b>Wings</b><span>Plastic, paper and cloth, tin, or clipped with big ailerons.</span></li>
-        <li style="--l:62%;--t:2.5%;--i:3"><b>Pilot</b><span>Pick the colour of the helmet and the scarf.</span></li>
-        <li style="--l:84%;--t:19%;--i:4;--w:15%"><b>Extras</b><span>Wind-up key, pennant, ribbons, fairy lights.</span></li>
-        <li style="--l:84%;--t:45%;--i:5;--w:15%"><b>Paint</b><span>Nine colours zone by zone, camo, decals and your number.</span></li>
-        <li style="--l:66%;--t:79%;--i:6"><b>Landing gear</b><span>Rubber wheels, skis, long springs or a belly skid.</span></li>
+        <li style="--l:22%;--t:62%;--a:-100% -50%;--i:0"><b>Propeller</b></li>
+        <li style="--l:22%;--t:31%;--a:-100% -50%;--i:1"><b>Guns</b></li>
+        <li style="--l:46%;--t:10%;--a:-100% -50%;--i:2"><b>Wings</b></li>
+        <li style="--l:68%;--t:12%;--a:-50% -100%;--i:3"><b>Pilot</b></li>
+        <li style="--l:84%;--t:27%;--a:0 -50%;--i:4"><b>Extras</b></li>
+        <li style="--l:84%;--t:52%;--a:0 -50%;--i:5"><b>Paint</b></li>
+        <li style="--l:66%;--t:86%;--a:0 -50%;--i:6"><b>Landing gear</b></li>
       </ul>
     </div>
     <div class="looks">
-      <figure class="rv"><img src="img/workshop-rattler.webp" alt="A Rattler jet with a gold tail, a flame decal and a black pennant" width="900" height="562" loading="lazy"><figcaption>Rattler with a flame decal and a pennant</figcaption></figure>
-      <figure class="rv" style="--i:1"><img src="img/workshop-dr1.webp" alt="A Redwing triplane repainted white and blue" width="900" height="562" loading="lazy"><figcaption>Redwing in winter white and blue</figcaption></figure>
-      <figure class="rv" style="--i:2"><img src="img/workshop-p51.webp" alt="A Pony fighter with a die decal and the number 21" width="900" height="562" loading="lazy"><figcaption>Pony with a lucky die and a 21</figcaption></figure>
-      <div class="note rv" style="--i:3"><b>Finishes, camo and decals</b><p>Seven finishes, from matte to gold. Four camos, sixteen decals, and three saved designs for each plane.</p></div>
+      <figure class="rv"><img src="img/workshop-rattler.webp" alt="A Rattler jet with a gold tail, a flame decal and a black pennant" width="900" height="562" loading="lazy"></figure>
+      <figure class="rv" style="--i:1"><img src="img/workshop-dr1.webp" alt="A Redwing triplane repainted white and blue" width="900" height="562" loading="lazy"></figure>
+      <figure class="rv" style="--i:2"><img src="img/workshop-p51.webp" alt="A Pony fighter with a die decal and the number 21" width="900" height="562" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -406,24 +375,18 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
     <div>
       <h2 class="rv">Seven ways to play</h2>
       <ul class="menu">
-        <li class="rv"><b>Campaign</b><i></i><span>Fifteen missions in five rooms</span></li>
-        <li class="rv"><b>Flight challenges</b><i></i><span>Rings, ghost races, landings</span></li>
-        <li class="rv"><b>Duel</b><i></i><span>One ace. Beat it and a better one arrives</span></li>
-        <li class="rv"><b>Waves</b><i></i><span>More rivals each round. Land to repair</span></li>
-        <li class="rv"><b>Battle royale</b><i></i><span>Eight planes, last one flying wins</span></li>
-        <li class="rv"><b>Domination</b><i></i><span>Hold the room's points. First to 100</span></li>
-        <li class="rv"><b>Free flight</b><i></i><span>No enemies. You and the furniture</span></li>
+        <li class="rv"><b>Campaign</b></li>
+        <li class="rv"><b>Flight challenges</b></li>
+        <li class="rv"><b>Duel</b></li>
+        <li class="rv"><b>Waves</b></li>
+        <li class="rv"><b>Battle royale</b></li>
+        <li class="rv"><b>Domination</b></li>
+        <li class="rv"><b>Free flight</b></li>
       </ul>
     </div>
     <div>
       <figure class="pic rv" style="--i:2"><img src="img/dogfight.jpg" alt="In-game picture: a green Swallow dives after a blue Seagull over the kitchen sink" width="1600" height="1200" loading="lazy"></figure>
-      <h3 class="rv">Three ways to fly</h3>
-      <ul class="feel">
-        <li class="rv"><b>Toon</b><span>Bounce off the furniture and keep going.</span></li>
-        <li class="rv" style="--i:1"><b>Arcade</b><span>Quick controls and knocks that forgive.</span></li>
-        <li class="rv" style="--i:2"><b>Realistic</b><span>Flies and breaks like the real thing.</span></li>
-      </ul>
-      <p class="pads rv">Keyboard, gamepad, touch or a full HOTAS.</p>
+      <p class="pads rv">Toon, arcade or realistic flight. Keyboard, gamepad, touch or HOTAS.</p>
     </div>
   </div>
 </section>
@@ -432,10 +395,7 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
 <section class="end wallpaper">
   <div class="wrap cols">
     <h2 class="rv">Cleared for takeoff soon</h2>
-    <div class="card rv" style="--i:1">
-      <p>Write to us and we'll tell you the day it flies.</p>
-      <a class="btn" href="mailto:contact@loungeaces.com?subject=Tell%20me%20when%20Lounge%20Aces%20flies">Tell me when it flies</a>
-    </div>
+    <a class="btn rv" style="--i:1" href="mailto:contact@loungeaces.com?subject=Tell%20me%20when%20Lounge%20Aces%20flies">Tell me when it flies</a>
   </div>
 </section>
 <footer>
@@ -482,7 +442,7 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
     var figs=rows.map(function(li,n){
       var era=li.closest('.era'),f=document.createElement('figure'),im=li.querySelector('img').cloneNode();
       im.loading=n?'lazy':'eager';im.alt='';
-      f.innerHTML='<figcaption><b>'+li.querySelector('.tag b').textContent+'</b><span>'+li.querySelector('.more').textContent+'</span></figcaption>';
+      f.innerHTML='<figcaption><b>'+li.querySelector('.tag b').textContent+'</b><span>'+li.querySelector('.tag span').textContent+'</span></figcaption>';
       f.insertBefore(im,f.firstChild);f.dataset.era=era.className.match(/e\d/)[0];stage.appendChild(f);return f;});
     var of=document.createElement('span');of.className='of';stage.appendChild(of);
     var cur=-1;
