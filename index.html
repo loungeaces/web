@@ -14,330 +14,352 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Sofia+Sans:wght@400;600;800&display=swap">
+<link rel="preload" href="fonts/LoungeAces-Display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/LoungeAces-HUD.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className='js'</script>
 <style>
-/* The page is the box of a model kit: the lid painting, the side panel, the catalogue
-   leaflet, the instruction sheet and the back of the box. Colours come from the game's
-   living room: wallpaper teal, lamplight brass, roundel red and blue, paper. */
+/* Lounge Aces. Type: the game's own faces, Lounge Aces Display and Lounge Aces HUD.
+   Colours come from the game's living room: wallpaper teal, lamplight brass, roundel red and blue, paper. */
+@font-face{font-family:"Lounge Aces Display";src:url(fonts/LoungeAces-Display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lounge Aces HUD";src:url(fonts/LoungeAces-HUD.woff2) format("woff2");font-display:swap}
 :root{
-  --wall:#173133;
-  --wains:#22474a;
-  --brass:#f2c35b;
-  --red:#d6402e;
-  --blue:#2b4f8e;
-  --paper:#f5ecdc;
-  --ink:#1c2526;
-  --bench:#241b15;
-  --soft:#b4cdc9;
-  --display:'Shrikhand','Cooper Black',Georgia,serif;
-  --text:'Sofia Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --m:clamp(18px,4vw,48px);
-  --gap:clamp(88px,11vw,170px);
+  --wall:#173133;--wains:#22474a;--night:#0c1819;--brass:#f2c35b;--red:#d9482b;--blue:#2b4f8e;--paper:#f5ecdc;--ink:#1c2526;--bench:#241b15;--sage:#d6e2cc;
+  --display:"Lounge Aces Display","Arial Black",Impact,sans-serif;
+  --text:"Lounge Aces HUD",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:clamp(18px,4vw,56px);
   --ease:cubic-bezier(.16,.8,.2,1);
+  --cut:12px;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--wall);color:var(--paper);font:400 1.125rem/1.5 var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--wall);color:var(--paper);font:400 1.0625rem/1.45 var(--text);font-synthesis:none;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}
 img{height:auto}
 a{color:inherit}
-ul{list-style:none;padding:0}
+ul,ol{list-style:none;padding:0}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--m)}
-section{padding:var(--gap) 0}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--m)}
+h1,h2,h3{font-family:var(--display);font-weight:400}
+h2{font-size:clamp(2.6rem,7.4vw,6.4rem);line-height:.92;text-wrap:balance}
 
-h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
-h2{font-size:clamp(2.5rem,6.4vw,5.25rem);line-height:.98;text-wrap:balance}
-.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
-.head p{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.4;max-width:34ch}
+/* the one button: a plate with two corners cut, like the bowls of the typeface */
+.btn{display:inline-block;font:400 1.15rem/1 var(--text);text-decoration:none;color:var(--ink);padding:18px 28px 19px;--b:var(--brass);
+  background:linear-gradient(135deg,transparent var(--cut),var(--b) calc(var(--cut) + .5px)) left/51% 100% no-repeat,linear-gradient(315deg,transparent var(--cut),var(--b) calc(var(--cut) + .5px)) right/51% 100% no-repeat;
+  transition:transform .18s var(--ease)}
+.btn:hover{--b:#ffd679;transform:translate(-2px,-2px)}
+.btn:active{transform:translate(1px,1px)}
+.btn.dark{--b:var(--ink);color:var(--paper)}
+.btn.dark:hover{--b:#000}
+.count{font:400 1.25rem/1 var(--text)}
+.count b{font-weight:400;font-size:2.1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* the one button of the page */
-.btn{display:inline-block;font:800 1.1rem/1 var(--text);text-decoration:none;color:var(--ink);background:var(--brass);padding:18px 26px;border-radius:999px;transition:transform .18s var(--ease),background .18s}
-.btn:hover{background:#ffd679;transform:translateY(-2px)}
-.btn:active{transform:translateY(1px) scale(.98)}
-
-/* wallpaper of the game's living room */
-.wallpaper{background-color:var(--wall);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='64'%3E%3Cpath d='M22 24l4 8-4 8-4-8z' fill='%23214446'/%3E%3Cpath d='M0 -8l4 8-4 8-4-8zM44 -8l4 8-4 8-4-8zM0 56l4 8-4 8-4-8zM44 56l4 8-4 8-4-8z' fill='%23214446'/%3E%3C/svg%3E")}
-
-/* ---------- The lid ---------- */
-.lid{position:relative;min-height:100svh;display:flex;flex-direction:column;background:#0e1d1e;overflow:hidden;isolation:isolate}
-.lid .art{position:absolute;inset:0;z-index:-2;background:url(img/hero.jpg) 62% 40%/cover no-repeat;transform-origin:62% 45%;animation:settle 2.6s var(--ease) both}
-.lid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,29,30,.6) 0,rgba(14,29,30,0) 20%,rgba(14,29,30,0) 42%,rgba(14,29,30,.78) 82%,rgba(14,29,30,.9) 100%)}
-@keyframes settle{from{transform:scale(1.14);filter:brightness(.35)}to{transform:none;filter:none}}
+/* ---------- Cover: room, wordmark, and the biplane in front of both ---------- */
+.cover{position:relative;height:max(100svh,640px);overflow:hidden;background:#0e1d1e;isolation:isolate;container-type:size;--fx:.62;--fy:.4;--px:0;--py:0}
+.stage{position:absolute;--w:max(100cqw,177.78cqh);width:var(--w);height:calc(var(--w)*.5625);left:calc((100cqw - var(--w))*var(--fx));top:calc((100cqh - var(--w)*.5625)*var(--fy))}
+.stage.back{z-index:-2}
+.stage.back img{width:100%;height:100%;object-fit:cover;transform:translate3d(calc(var(--px)*-9px),calc(var(--py)*-5px),0) scale(1.025);animation:settle 2.2s var(--ease) both}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,29,30,.62),rgba(14,29,30,0) 58%),linear-gradient(180deg,rgba(14,29,30,.6) 0,rgba(14,29,30,0) 22%,rgba(14,29,30,0) 58%,rgba(14,29,30,.82) 100%)}
+.stage.front{z-index:3;pointer-events:none}
+.fly{position:absolute;left:53.125%;top:22.917%;width:32.8125%;transform:translate3d(calc(var(--px)*13px),calc(var(--py)*8px),0)}
+.fly img{width:100%;animation:arrive 1.6s .2s var(--ease) both,bob 5.5s 1.8s ease-in-out infinite alternate}
+@keyframes settle{from{filter:brightness(.3)}to{filter:none}}
+@keyframes arrive{from{opacity:0;transform:translate(10px,-6px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(5px) rotate(.7deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.bar{position:relative;z-index:3;display:flex;align-items:center;gap:28px;padding:22px var(--m)}
-.bar .mark{font:400 1.5rem/1 var(--display);text-decoration:none;margin-right:auto}
-.bar a{font:600 1.05rem/1 var(--text);text-decoration:none}
-.bar nav{display:flex;gap:26px}
-.bar nav a{position:relative;padding:8px 0}
-.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}
+.bar{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:flex-end;padding:22px var(--m)}
+.bar .mark{display:none}
+.bar nav{display:flex;gap:clamp(18px,2.4vw,34px)}
+.bar nav a{position:relative;font:400 1.1rem/1 var(--text);text-decoration:none;padding:14px 0}
+.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}
 .bar nav a:hover::after{transform:scaleX(1)}
-.bar .btn{font-size:1rem;padding:13px 18px}
-.lid .in{margin-top:auto;padding:0 var(--m) clamp(120px,17vh,190px);width:100%;max-width:1320px;margin-left:auto;margin-right:auto;position:relative;z-index:2}
-h1{font-size:clamp(4.4rem,11.2vw,9.8rem);line-height:.82;text-shadow:.035em .035em 0 var(--red);animation:rise 1.1s .45s var(--ease) both}
-h1 span{display:block}
-h1 span+span{padding-left:.42em}
-.pitch{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:clamp(22px,3vw,40px);animation:rise 1.1s .7s var(--ease) both}
-.pitch p{font:600 clamp(1.25rem,2.3vw,1.75rem)/1.2 var(--text);margin-right:8px}
-  clip-path:polygon(50% 0,61% 9%,75% 7%,80% 20%,93% 25%,91% 39%,100% 50%,91% 61%,93% 75%,80% 80%,75% 93%,61% 91%,50% 100%,39% 91%,25% 93%,20% 80%,7% 75%,9% 61%,0 50%,9% 39%,7% 25%,20% 20%,25% 7%,39% 9%);
-  animation:stamp .7s 1.5s var(--ease) both}
-@keyframes stamp{from{opacity:0;scale:1.9;rotate:-20deg}to{opacity:1;scale:1;rotate:12deg}}
-/* the side panel of the box */
-.side{position:relative;z-index:2;background:var(--brass);color:var(--ink)}
-.side ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(14px,2.4vw,32px);max-width:1320px;margin:0 auto;padding:0 var(--m)}
-.side li{display:flex;align-items:baseline;gap:14px;padding:16px 0 18px}
-.side b{font:400 clamp(2.2rem,4.4vw,3.6rem)/.9 var(--display)}
-.side span{font:800 clamp(1.05rem,1.9vw,1.6rem)/1.15 var(--text)}
-/* the Duckling tows the banner across the lid, flown by a small script */
-.tow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.lead{position:absolute;z-index:2;left:var(--m);bottom:clamp(92px,14cqh,160px);width:min(57cqw,calc(74cqh*1.2),1000px)}
+.lead h1{transform:translate3d(calc(var(--px)*5px),calc(var(--py)*3px),0)}
+.lead h1 img{width:100%;filter:drop-shadow(0 14px 26px rgba(6,14,15,.5));animation:rise 1.1s .35s var(--ease) both}
+.pitch{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(10px,2.4cqh,26px);padding-left:.4%;animation:rise 1.1s .6s var(--ease) both}
+.pitch p{font:400 clamp(1.2rem,2vw,1.7rem)/1.2 var(--text)}
+/* the Duckling tows the banner across the cover, flown by a small script */
+.tow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
 .tow .pl,.tow .ban{position:absolute;left:0;top:0;will-change:transform}
 .tow .pl{width:var(--pw);height:calc(var(--pw)*.817);margin:calc(var(--pw)*-.41) 0 0 calc(var(--pw)*-.5)}
 .tow .pl i{position:absolute;inset:0;background:url(img/duckling-roll.webp) 0 0/1700% 100% no-repeat}
 .tow .ban{display:flex;align-items:center;transform-origin:0 50%}
-.tow .ban b{font:800 clamp(.82rem,.55rem + .6vw,1rem)/1 var(--text);color:var(--ink);background:var(--paper);padding:9px 22px 9px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);animation:flap 1.1s ease-in-out infinite alternate;transform-origin:left center}
+.tow .ban b{font:400 clamp(.9rem,.6rem + .6vw,1.05rem)/1 var(--text);color:var(--ink);background:var(--paper);padding:9px 22px 10px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);animation:flap 1.1s ease-in-out infinite alternate;transform-origin:left center}
 .tow svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .tow line{stroke:rgba(245,236,220,.8);stroke-width:1.5}
 @keyframes flap{from{transform:skewY(-3deg)}to{transform:skewY(3deg)}}
 
-/* ---------- Clips ---------- */
-.reel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px)}
-.clip{position:relative;cursor:pointer}
-.clip:first-child{grid-column:1/-1}
-.frame{position:relative;aspect-ratio:12/5;overflow:hidden;background:#000}
-.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame img{transition:transform .9s var(--ease)}
-.clip:hover .frame img,.room:hover .frame img{transform:scale(1.04)}
-.frame video{opacity:0;transition:opacity .3s}
-.play .frame video{opacity:1}
-.roundel{position:absolute;right:clamp(12px,1.6vw,22px);bottom:clamp(12px,1.6vw,22px);width:clamp(42px,4.6vw,60px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--red) 0 33%,var(--paper) 34% 64%,var(--blue) 65% 100%);transition:opacity .3s,scale .3s var(--ease)}
-.clip:hover .roundel{scale:1.12}
-.play .roundel{opacity:0;scale:.6}
+/* ---------- The game in motion ---------- */
+.sizzle{position:relative;background:var(--night);padding-bottom:min(11vh,110px)}
+.reel{width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;background:#000}
+.sizzle h2{position:relative;margin:-.56em var(--m) 0;font-size:clamp(2.9rem,11vw,10.8rem);line-height:.84}
+.sizzle h2 span{display:block}
+.sizzle h2 span+span{padding-left:.55em}
 
-/* ---------- The catalogue leaflet: twelve planes ---------- */
-.fleet{background:var(--paper);color:var(--ink)}
-.fleet .head p{color:var(--ink)}
-.era{--field:var(--brass);--on:var(--ink)}
-.era.e2{--field:var(--blue);--on:var(--paper)}
-.era.e3{--field:#dfe7d6;--on:var(--ink)}
-.era.e4{--field:var(--wains);--on:var(--paper)}
-.era h3{font:800 1.25rem/1.2 var(--text);letter-spacing:0;margin:0 0 12px}
-.era+.era{margin-top:clamp(28px,3.4vw,44px)}
-/* default and phone: photo tiles with a label strip, like a print with its swing tag */
-.era ul{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.kit{display:flex}
-.kit button{display:flex;flex-direction:column;width:100%;text-align:left;border:0;padding:0;background:none;cursor:default}
-.kit .pic{background:var(--field);aspect-ratio:5/4;position:relative;overflow:hidden}
-.kit .pic img{position:absolute;left:9%;top:9%;width:82%;height:82%;object-fit:contain;transition:transform .5s var(--ease)}
-.kit:hover .pic img{transform:translateY(-6px) rotate(-3deg)}
-.kit .tag{display:block;flex:1;background:var(--ink);color:var(--paper);padding:12px 14px 14px}
-.kit .tag b{display:block;font:400 clamp(1.45rem,4.6vw,1.9rem)/1 var(--display)}
-.kit .tag span{display:block;font-size:1rem;line-height:1.25;margin-top:6px}
-.era li:last-child:nth-child(odd){grid-column:1/-1}
-.era li:last-child:nth-child(odd) .pic{aspect-ratio:5/2}
-.stage{display:none}
+/* ---------- Hangar: one plane a screen, turn it by hand ---------- */
+.hangar{background:var(--paper);color:var(--ink)}
+.hangar .top{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(22px,3vw,40px)}
+.e1{--field:var(--brass);--on:var(--ink)}
+.e2{--field:var(--blue);--on:var(--paper)}
+.e3{--field:var(--sage);--on:var(--ink)}
+.e4{--field:var(--wains);--on:var(--paper)}
+.deck{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 94vw;scroll-snap-align:start;height:clamp(540px,92svh,900px);overflow:hidden;background:var(--field);color:var(--on)}
+.slide:last-child{flex-basis:100vw}
+.slide{--fs:min(27vw,calc(136vw/var(--n)),36svh);--top:5%}
+.slide h3{position:absolute;left:0;right:0;top:var(--top);text-align:center;font-size:var(--fs);line-height:.8;white-space:nowrap}
+.spin{position:absolute;left:50%;top:calc(var(--top) + var(--fs)*.55);width:min(70vw,calc(76svh*1.5),1100px);aspect-ratio:3/2;translate:-50% calc(var(--t)*-1);scale:var(--z);cursor:ew-resize;-webkit-tap-highlight-color:transparent}
+.spin img{width:100%;height:100%;pointer-events:none;user-select:none}
+.spin.live{background:var(--sheet) 0 0/600% 400% no-repeat}
+.spin.live img{visibility:hidden}
+.what{position:absolute;left:var(--m);bottom:clamp(18px,2.6vw,34px);font:400 clamp(1.25rem,1.8vw,1.6rem)/1.1 var(--text)}
+.what span{display:block;font-size:1.0625rem;margin-top:8px}
+.js .what{opacity:0;transition:opacity .3s}
+.js .slide.on .what{opacity:1}
+.ctl{position:absolute;right:calc(6vw + var(--m));bottom:clamp(18px,2.6vw,34px);display:flex;align-items:center;gap:10px;color:var(--on);transition:color .3s}
+.ctl .count{margin-right:10px}
+.arrow{width:58px;height:58px;border:0;cursor:pointer;color:var(--field);display:grid;place-items:center;--b:var(--on);
+  background:linear-gradient(135deg,transparent 10px,var(--b) 10.5px) left/51% 100% no-repeat,linear-gradient(315deg,transparent 10px,var(--b) 10.5px) right/51% 100% no-repeat;transition:transform .18s var(--ease),opacity .2s}
+.arrow:hover{transform:translate(-2px,-2px)}
+.arrow:active{transform:translate(1px,1px)}
+.arrow[disabled]{opacity:.3;cursor:default;transform:none}
+.arrow svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3.2}
 
-/* ---------- Rooms ---------- */
-.rooms-sec{background:var(--wains)}
-.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,16px)}
-.room{position:relative;cursor:pointer}
-.room:first-child{grid-column:span 2;grid-row:span 2}
-.room .frame{aspect-ratio:16/9;height:100%}
-.room figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);font:800 1rem/1 var(--text);padding:9px 12px 10px}
-.room:first-child figcaption{font-size:1.25rem;padding:12px 16px 13px}
+/* ---------- Rooms: the frame stays, the house scrolls through it ---------- */
+.rooms{position:relative;background:var(--night)}
+.rooms .count{position:absolute;right:var(--m);top:clamp(20px,3.6vh,40px);z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.screen img{width:100%;height:100%;object-fit:cover}
+.names{display:none}
+html:not(.js) .tow,html:not(.js) .ctl{display:none}
+.js .rooms{height:calc(100svh + 9*52svh)}
+.js .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.js .pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(12,24,25,.9),rgba(12,24,25,.62) 42%,rgba(12,24,25,0))}
+.js .screen{position:absolute;inset:0}
+.js .screen figure{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.js .screen figure.on{opacity:1}
+.js .screen figure.on img{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.03) translateX(-1%)}to{transform:scale(1.1) translateX(1%)}}
+.js .names{display:flex;position:absolute;z-index:2;left:0;bottom:clamp(10px,3.4vh,40px);gap:.42em;white-space:nowrap;padding-left:var(--m);font:400 clamp(4rem,12vw,14.5rem)/.9 var(--display);will-change:transform}
+.js .names li{opacity:.3;transition:opacity .45s}
+.js .names li.on{opacity:1}
+html:not(.js) .screen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:60px var(--m)}
 
-/* ---------- The instruction sheet: workshop ---------- */
-.shop{background:var(--bench)}
+/* ---------- Workshop ---------- */
+.shop{background:var(--bench);padding:clamp(80px,10vw,150px) 0}
+.shop h2{margin-bottom:clamp(26px,3.6vw,52px)}
 .sheet{position:relative}
 .sheet .pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:#2e231b}
 .sheet .pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sheet svg{position:absolute;inset:0;width:100%;height:100%}
-.sheet line{stroke:var(--paper);stroke-width:2;vector-effect:non-scaling-stroke}
+.sheet line{stroke:var(--paper);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:700;stroke-dashoffset:0}
 .dot{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(28,37,38,.55)}
-.chips li{position:absolute;left:var(--l);top:var(--t);translate:var(--a);white-space:nowrap;background:var(--paper);color:var(--ink);padding:9px 14px 11px}
-.chips b{display:block;font:400 clamp(1.15rem,1.7vw,1.6rem)/1 var(--display)}
-.js .sheet .dot,.js .sheet .chips li,.js .sheet line{opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i)*90ms + 200ms)}
-.js .sheet .chips li{transform:translateY(12px)}
-.js .sheet.in .dot,.js .sheet.in .chips li,.js .sheet.in line{opacity:1;transform:none}
-.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.3vw,16px);margin-top:clamp(10px,1.3vw,16px);align-items:stretch}
-.looks figure{position:relative;background:var(--ink);display:flex;flex-direction:column}
+.chips li{position:absolute;left:var(--l);top:var(--t);translate:var(--a);white-space:nowrap;background:var(--paper);color:var(--ink);padding:10px 16px 11px;font:400 clamp(1.05rem,1.55vw,1.4rem)/1 var(--text)}
+.js .sheet .dot,.js .sheet .chips li{opacity:0;transition:opacity .4s var(--ease),transform .4s var(--ease);transition-delay:calc(var(--i)*110ms + 380ms)}
+.js .sheet .dot{transition-delay:calc(var(--i)*110ms)}
+.js .sheet .chips li{transform:translateY(10px)}
+.js .sheet line{stroke-dashoffset:700;transition:stroke-dashoffset .5s var(--ease);transition-delay:calc(var(--i)*110ms + 80ms)}
+.js .sheet.in .dot,.js .sheet.in .chips li{opacity:1;transform:none}
+.js .sheet.in line{stroke-dashoffset:0}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.3vw,16px);margin-top:clamp(10px,1.3vw,16px)}
 .looks img{width:100%;aspect-ratio:8/5;object-fit:cover}
-.looks figcaption{background:var(--ink);color:var(--paper);font-size:1rem;line-height:1.25;padding:10px 12px 12px}
 
-/* ---------- The back of the box: modes ---------- */
-.back{background:var(--brass);color:var(--ink)}
-.back .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.back h2{margin-bottom:clamp(22px,3vw,40px)}
-.menu li{padding:5px 0}
-.menu b{font:400 clamp(1.9rem,3.5vw,3.1rem)/1.05 var(--display)}
-.back .pic{position:relative}
-.back .pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.pads{margin-top:18px;font:600 clamp(1.1rem,1.5vw,1.3rem)/1.35 var(--text)}
+/* ---------- Modes: the menu of the game, with the game behind it ---------- */
+.modes{position:relative;isolation:isolate;overflow:hidden;background:var(--night);min-height:100svh;display:flex;align-items:center;padding:clamp(80px,10vw,140px) 0}
+.modes .wrap{width:100%}
+.modes .bg{position:absolute;inset:0;z-index:-1}
+.modes .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .5s,transform 1.6s var(--ease)}
+.modes .bg img.on{opacity:1;transform:none}
+.modes .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,24,25,.9) 0,rgba(12,24,25,.7) 34%,rgba(12,24,25,0) 62%)}
+.modes h2{font-size:clamp(1.7rem,3.4vw,3rem);color:var(--brass);margin-bottom:clamp(14px,2vw,26px)}
+.menu button{position:relative;display:block;font:400 clamp(2.3rem,min(6.4vw,9.2svh),5.8rem)/1.02 var(--display);background:none;border:0;padding:0 .2em 0 0;text-align:left;cursor:pointer;color:rgba(245,236,220,.66);transition:color .2s,transform .35s var(--ease)}
+.menu button::before{content:"";position:absolute;right:calc(100% + .16em);top:.3em;width:.34em;height:.46em;background:var(--red);clip-path:polygon(0 0,62% 0,100% 50%,62% 100%,0 100%);opacity:0;transform:translateX(-.3em);transition:opacity .2s,transform .35s var(--ease)}
+.menu button.on{color:var(--paper);transform:translateX(.5em)}
+.menu button.on::before{opacity:1;transform:none}
+.pads{margin-top:clamp(22px,3vw,40px);font-size:1.125rem;max-width:46ch}
 
-/* ---------- The reply card ---------- */
-.end{position:relative;overflow:hidden;padding-bottom:0}
-.end .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-bottom:clamp(60px,8vw,120px)}
-.end .btn{justify-self:start;font-size:clamp(1.2rem,1.8vw,1.5rem);padding:20px 34px}
-footer{position:relative;background:#0f2425;padding:clamp(60px,8vw,110px) 0 28px}
-footer .name{font:400 clamp(3.2rem,12.3vw,11.6rem)/.85 var(--display);color:var(--wains);white-space:nowrap}
-footer .fine{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:1rem;color:var(--soft)}
-footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
+/* ---------- Sign-up ---------- */
+.end{background:var(--blue);color:var(--paper);padding:clamp(72px,9vw,130px) 0;overflow:hidden}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.end h2{font-size:clamp(2.6rem,5.6vw,5rem)}
+.end .btn{font-size:clamp(1.2rem,1.7vw,1.45rem);padding:22px 36px 23px;--cut:16px;margin-top:32px}
+.duck{display:flex;align-items:center;animation:glide 5s ease-in-out infinite alternate}
+.duck img{flex:0 0 66%;width:66%;height:auto}
+.duck i{flex:0 0 9%;height:1.5px;background:rgba(245,236,220,.85);margin:3% 0 0 -1%;rotate:-3deg}
+.duck b{flex:none;white-space:nowrap;font:400 clamp(.95rem,1.5vw,1.3rem)/1 var(--text);color:var(--ink);background:var(--paper);padding:10px 26px 11px 16px;margin-top:2%;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);animation:flap 1.1s ease-in-out infinite alternate;transform-origin:left center}
+@keyframes glide{from{transform:translateY(-8px) rotate(-1deg)}to{transform:translateY(8px) rotate(1.2deg)}}
+footer{background:var(--night);padding:22px 0}
+footer .fine{display:flex;flex-wrap:wrap;gap:0 28px;font-size:1rem}
+footer .fine>*{padding:10px 0}
+footer .fine a{text-decoration:none}
+footer .fine a:hover{text-decoration:underline}
 
-/* entrances: parts rise as their section arrives; visible by default without script */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
-/* wide screens with a mouse: the leaflet becomes an index with one preview frame */
-@media (min-width:1000px) and (hover:hover){
-  .js .book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
-  .js .era ul{display:block}
-  .js .era li:last-child:nth-child(odd){grid-column:auto}
-  .js .era h3{margin-bottom:4px}
-  .js .kit button{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:16px;cursor:pointer;padding:5px 0;transition:opacity .24s,transform .24s var(--ease)}
-  .js .kit .pic{display:none}
-  .js .kit .tag{display:contents}
-  .js .kit .tag b{font-size:clamp(2.1rem,3.5vw,3.3rem);color:var(--ink)}
-  .js .kit .tag span{color:var(--ink);margin:0;font-weight:600}
-  .js .list:hover .kit button,.js .list:focus-within .kit button{opacity:.32}
-  .js .list .kit button:hover,.js .list .kit button:focus-visible,.js .list .kit.on button{opacity:1}
-  .js .kit.on button{transform:translateX(14px)}
-  .js .stage{display:block;position:sticky;top:5vh;height:min(90vh,820px);background:var(--field);color:var(--on);overflow:hidden;transition:background .24s,color .24s}
-  .stage figure{position:absolute;inset:0;opacity:0;transition:opacity .24s}
-  .stage figure.on{opacity:1}
-  .stage img{position:absolute;left:50%;top:44%;width:74%;max-height:62%;object-fit:contain;translate:-50% -50%;transition:transform .6s var(--ease)}
-  .stage figure.on img{transform:rotate(-3deg) scale(1.04)}
-  .stage figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.6vw,36px)}
-  .stage figcaption b{display:block;font:400 clamp(3rem,6.4vw,6.2rem)/.9 var(--display)}
-  .stage figcaption span{display:block;font:600 clamp(1.1rem,1.5vw,1.3rem)/1.3 var(--text);margin-top:12px;max-width:34ch}
-  .stage .of{position:absolute;right:clamp(20px,2.6vw,36px);top:clamp(18px,2.2vw,30px);font:800 1.1rem/1 var(--text)}
-}
-
-@media (min-width:700px){.era ul{grid-template-columns:repeat(12,1fr)}.era li,.era li:last-child:nth-child(odd){grid-column:span 4}.era.e1 li{grid-column:span 3}.era.e2 li{grid-column:span 6}.era li:last-child:nth-child(odd) .pic{aspect-ratio:5/4}.era.e2 .pic{aspect-ratio:5/2}}
-@media (max-width:999px){
-  .head{grid-template-columns:1fr}
-  .rooms{grid-template-columns:repeat(2,1fr)}
-  .room:first-child{grid-row:auto}
-  .back .cols,.end .cols{grid-template-columns:1fr}
-  .end h2{padding-bottom:0}
-  .bar nav{display:none}
-}
 @media (max-width:860px){
-  /* the callouts leave the picture and become the parts list under it */
   .sheet svg{display:none}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .chips li{position:static;translate:none}
 }
-@media (max-width:640px){
-  .reel{grid-template-columns:1fr}
-  .lid .art{background-size:auto 82%;background-position:76% 0}
-  .lid::after{background:linear-gradient(180deg,rgba(14,29,30,.6) 0,rgba(14,29,30,0) 16%,rgba(14,29,30,0) 44%,rgba(14,29,30,.86) 66%,#0e1d1e 80%)}
-  .side li{flex-direction:column;gap:2px;padding:12px 0 14px}
+@media (max-aspect-ratio:1/1) and (min-width:701px){
+  .slide{height:clamp(540px,80svh,860px);--top:8%}
+  .spin{width:min(116vw,calc(56svh*1.5))}
+}
+@media (max-width:700px){
+  .stage{--w:calc(70cqh*1.7778);--fx:.82;top:0}
+  .cover::after{background:linear-gradient(180deg,rgba(14,29,30,.6) 0,rgba(14,29,30,0) 14%,rgba(14,29,30,0) 44%,rgba(14,29,30,.88) 62%,#0e1d1e 72%)}
+  .lead{right:var(--m);width:auto;bottom:clamp(84px,12cqh,120px)}
+  .bar{justify-content:center}
+  .reel{aspect-ratio:3/2}
+  .sizzle{padding-bottom:7vh}
+  .sizzle h2{font-size:13.4vw;margin-top:-.5em}
+  .sizzle h2 span+span{padding-left:0}
+  .hangar .top h2{font-size:2.2rem}
+  .slide{height:clamp(470px,70svh,640px);--fs:min(27vw,calc(132vw/var(--n)));--top:9%}
+  .spin{width:min(126vw,calc(56svh*1.5))}
+  .what{bottom:92px}
+  .ctl{left:var(--m);right:calc(6vw + 14px);justify-content:flex-end}
+  .ctl .count{margin-right:auto}
+  .js .rooms{height:calc(100svh + 9*44svh)}
+  .js .names{font-size:17vw;line-height:.86;align-items:flex-end;bottom:clamp(20px,7vh,70px)}
+  .js .names li{white-space:normal;max-width:calc(100vw - 2*var(--m));flex:none}
   .sheet .pic{aspect-ratio:4/3}
   .sheet .pic>img{object-position:44% 50%}
   .dot{display:none}
-  .bar .btn{display:none}
+  .looks{grid-template-columns:1fr 1fr}
+  .looks figure:first-child{grid-column:1/-1}
+  .modes .bg::after{background:linear-gradient(90deg,rgba(12,24,25,.84),rgba(12,24,25,.6))}
+  .menu button{font-size:10vw;line-height:1.2}
+  .end .wrap{grid-template-columns:1fr}
+  .duck{margin-top:8px}
+  .duck img{flex-basis:52%;width:52%}
 }
 @media (prefers-reduced-motion:reduce){
-  .lid .art,h1,.pitch,.tow b{animation:none}
   html{scroll-behavior:auto}
-  .js .rv,.js .sheet .dot,.js .sheet .chips li,.js .sheet line{opacity:1;transform:none;transition:none}
-  .frame img,.kit .pic img,.stage img{transition:none}
+  .stage.back img,.fly img,.lead h1 img,.pitch,.tow b{animation:none}
+  .js .rv,.js .sheet .dot,.js .sheet .chips li{opacity:1;transform:none;transition:none}
+  .js .sheet line{stroke-dashoffset:0;transition:none}
+  .js .screen figure,.js .names li,.modes .bg img,.menu button{transition:none}
+  .js .screen figure.on img,.duck,.duck b{animation:none}
 }
 </style>
 </head>
 <body>
 
-<header class="lid">
-  <div class="art" role="img" aria-label="In-game picture: a toy biplane chases a red triplane past the living-room window"></div>
+<header class="cover" id="top">
+  <div class="stage back"><img src="img/cover-bg.jpg" alt="In-game picture: a toy biplane chases a red triplane past the living-room window" width="2560" height="1440" fetchpriority="high"></div>
   <div class="bar">
     <a class="mark" href="#top" aria-label="Lounge Aces, top of the page">Lounge Aces</a>
     <nav aria-label="Sections"><a href="#planes">Planes</a><a href="#rooms">Rooms</a><a href="#workshop">Workshop</a><a href="#modes">Modes</a></nav>
-    <a class="btn" href="mailto:contact@loungeaces.com?subject=Tell%20me%20when%20Lounge%20Aces%20flies">Tell me when it flies</a>
   </div>
-  <div class="in" id="top">
-    <h1><span>Lounge</span><span>Aces</span></h1>
+  <div class="lead">
+    <h1><img src="img/logo.svg" alt="Lounge Aces" width="2426" height="1381"></h1>
     <div class="pitch"><p>Toy dogfights in your living room.</p><a class="btn" href="mailto:contact@loungeaces.com?subject=Tell%20me%20when%20Lounge%20Aces%20flies">Tell me when it flies</a></div>
   </div>
+  <div class="stage front" aria-hidden="true"><div class="fly"><img src="img/cover-plane.webp" alt="" width="840" height="710"></div></div>
   <div class="tow" aria-hidden="true"><svg><line/></svg><div class="ban"><b>Coming soon</b></div><div class="pl"><i></i></div></div>
-  <div class="side"><ul>
-    <li><b>12</b><span>planes</span></li>
-    <li><b>9</b><span>rooms</span></li>
-    <li><b>7</b><span>modes</span></li>
-  </ul></div>
 </header>
 
 <main>
-<section class="wallpaper">
-  <div class="wrap">
-    <div class="head"><h2 class="rv">Your home is the war zone</h2></div>
-    <div class="reel">
-      <figure class="clip rv" data-clip tabindex="0" aria-label="Play clip: a biplane shoots up the TV">
-        <div class="frame"><img src="img/shot-tv.jpg" alt="A toy biplane opens fire on the living-room TV" width="960" height="400" loading="lazy"><video muted loop playsinline preload="none"><source src="img/clip-tv.mp4" type="video/mp4"></video><span class="roundel" aria-hidden="true"></span></div>
-      </figure>
-      <figure class="clip rv" style="--i:1" data-clip tabindex="0" aria-label="Play clip: low pass under the table">
-        <div class="frame"><img src="img/shot-table.jpg" alt="A toy biplane skims the rug past the fireplace" width="960" height="400" loading="lazy"><video muted loop playsinline preload="none"><source src="img/clip-table.mp4" type="video/mp4"></video><span class="roundel" aria-hidden="true"></span></div>
-      </figure>
-      <figure class="clip rv" style="--i:2" data-clip tabindex="0" aria-label="Play clip: dogfight with a red triplane">
-        <div class="frame"><img src="img/shot-dog.jpg" alt="A red triplane trails smoke with a biplane on its tail" width="960" height="400" loading="lazy"><video muted loop playsinline preload="none"><source src="img/clip-dog.mp4" type="video/mp4"></video><span class="roundel" aria-hidden="true"></span></div>
-      </figure>
-    </div>
+<section class="sizzle" aria-label="The game in motion">
+  <video class="reel" muted loop playsinline preload="none" poster="img/reel.jpg" width="1440" height="600"><source media="(max-width:700px)" src="img/reel-m.mp4" type="video/mp4"><source src="img/reel.mp4" type="video/mp4"></video>
+  <h2><span>Your home is</span> <span>the war zone</span></h2>
+</section>
+
+<section class="hangar" id="planes">
+  <div class="top wrap"><h2>Twelve toys, four eras</h2></div>
+  <div class="deck e1">
+    <ul class="track" tabindex="0" aria-label="The twelve planes">
+      <li class="slide e1" style="--n:5;--z:0.829;--t:14.78%" data-plane="humpy">
+        <h3>Humpy</h3>
+        <div class="spin" role="img" aria-label="Humpy, a toy biplane with a red cowling"><img src="img/spin/humpy/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Biplane<span>Great War</span></p>
+      </li>
+      <li class="slide e1" style="--n:7;--z:0.868;--t:14.42%" data-plane="redwing">
+        <h3>Redwing</h3>
+        <div class="spin" role="img" aria-label="Redwing, a red toy triplane"><img src="img/spin/redwing/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Triplane<span>Great War</span></p>
+      </li>
+      <li class="slide e1" style="--n:6;--z:0.922;--t:14.64%" data-plane="gooney">
+        <h3>Gooney</h3>
+        <div class="spin" role="img" aria-label="Gooney, a toy biplane in plain plywood"><img src="img/spin/gooney/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Biplane<span>Great War</span></p>
+      </li>
+      <li class="slide e1" style="--n:6;--z:1.029;--t:19.63%" data-plane="walrus">
+        <h3>Walrus</h3>
+        <div class="spin" role="img" aria-label="Walrus, a big twin-engine toy biplane with a walrus face"><img src="img/spin/walrus/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Bomber<span>Great War</span></p>
+      </li>
+      <li class="slide e2" style="--n:8;--z:1.049;--t:27.09%" data-plane="duckling">
+        <h3>Duckling</h3>
+        <div class="spin" role="img" aria-label="Duckling, a yellow high-wing toy plane"><img src="img/spin/duckling/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Trainer<span>The thirties</span></p>
+      </li>
+      <li class="slide e2" style="--n:9;--z:1.078;--t:15.67%" data-plane="bumblebee">
+        <h3>Bumblebee</h3>
+        <div class="spin" role="img" aria-label="Bumblebee, a stubby yellow and black toy racer"><img src="img/spin/bumblebee/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Air racer<span>The thirties</span></p>
+      </li>
+      <li class="slide e3" style="--n:4;--z:1.021;--t:14.61%" data-plane="pony">
+        <h3>Pony</h3>
+        <div class="spin" role="img" aria-label="Pony, a silver toy fighter with a red nose"><img src="img/spin/pony/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Fighter<span>Second World War</span></p>
+      </li>
+      <li class="slide e3" style="--n:7;--z:1.081;--t:15.05%" data-plane="seagull">
+        <h3>Seagull</h3>
+        <div class="spin" role="img" aria-label="Seagull, a blue toy fighter with gull wings"><img src="img/spin/seagull/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Naval fighter<span>Second World War</span></p>
+      </li>
+      <li class="slide e3" style="--n:7;--z:1.257;--t:13.33%" data-plane="swallow">
+        <h3>Swallow</h3>
+        <div class="spin" role="img" aria-label="Swallow, a green toy fighter with elliptical wings"><img src="img/spin/swallow/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Fighter<span>Second World War</span></p>
+      </li>
+      <li class="slide e4" style="--n:8;--z:1.051;--t:14.96%" data-plane="alleycat">
+        <h3>Alleycat</h3>
+        <div class="spin" role="img" aria-label="Alleycat, a white toy jet with twin red tails"><img src="img/spin/alleycat/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Swing-wing jet<span>Jets</span></p>
+      </li>
+      <li class="slide e4" style="--n:8;--z:1.022;--t:16.11%" data-plane="horsefly">
+        <h3>Horsefly</h3>
+        <div class="spin" role="img" aria-label="Horsefly, a grey toy jet with orange tails"><img src="img/spin/horsefly/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Twin-tail jet<span>Jets</span></p>
+      </li>
+      <li class="slide e4" style="--n:7;--z:0.942;--t:10.43%" data-plane="rattler">
+        <h3>Rattler</h3>
+        <div class="spin" role="img" aria-label="Rattler, a small white toy jet with a bubble canopy"><img src="img/spin/rattler/00.webp" alt="" width="900" height="600" loading="lazy" draggable="false"></div>
+        <p class="what">Light jet fighter<span>Jets</span></p>
+      </li>
+    </ul>
+    <div class="ctl"><p class="count"><b>01</b>/12</p><button type="button" class="arrow prev" aria-label="Previous plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="arrow next" aria-label="Next plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
   </div>
 </section>
 
-<section class="fleet" id="planes">
-  <div class="wrap">
-    <div class="head"><h2 class="rv">Twelve toys, four eras</h2></div>
-    <div class="book">
-      <div class="list">
-        <div class="era e1 rv"><h3>Great War</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/humpy.webp" alt="Humpy, a toy biplane with a red cowling" width="760" height="609" loading="lazy"></span><span class="tag"><b>Humpy</b><span>Biplane</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/redwing.webp" alt="Redwing, a red toy triplane" width="753" height="602" loading="lazy"></span><span class="tag"><b>Redwing</b><span>Triplane</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/gooney.webp" alt="Gooney, a toy biplane in plain plywood" width="686" height="568" loading="lazy"></span><span class="tag"><b>Gooney</b><span>Biplane</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/walrus.webp" alt="Walrus, a big twin-engine toy biplane with a walrus face" width="760" height="386" loading="lazy"></span><span class="tag"><b>Walrus</b><span>Bomber</span></span></button></li>
-        </ul></div>
-        <div class="era e2 rv"><h3>Flying school and the thirties</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/duckling.webp" alt="Duckling, a yellow high-wing toy plane" width="760" height="326" loading="lazy"></span><span class="tag"><b>Duckling</b><span>Trainer</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/bumblebee.webp" alt="Bumblebee, a stubby yellow and black toy racer" width="662" height="489" loading="lazy"></span><span class="tag"><b>Bumblebee</b><span>Air racer</span></span></button></li>
-        </ul></div>
-        <div class="era e3 rv"><h3>Second World War</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/pony.webp" alt="Pony, a silver toy fighter with a red nose" width="652" height="517" loading="lazy"></span><span class="tag"><b>Pony</b><span>Fighter</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/seagull.webp" alt="Seagull, a blue toy fighter with gull wings" width="666" height="489" loading="lazy"></span><span class="tag"><b>Seagull</b><span>Naval fighter</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/swallow.webp" alt="Swallow, a green toy fighter with elliptical wings" width="649" height="424" loading="lazy"></span><span class="tag"><b>Swallow</b><span>Fighter</span></span></button></li>
-        </ul></div>
-        <div class="era e4 rv"><h3>Jets</h3><ul>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/alleycat.webp" alt="Alleycat, a white toy jet with twin red tails" width="760" height="443" loading="lazy"></span><span class="tag"><b>Alleycat</b><span>Swing-wing jet</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/horsefly.webp" alt="Horsefly, a grey toy jet with orange tails" width="760" height="440" loading="lazy"></span><span class="tag"><b>Horsefly</b><span>Twin-tail jet</span></span></button></li>
-          <li class="kit"><button type="button"><span class="pic"><img src="img/rattler.webp" alt="Rattler, a small white toy jet with a bubble canopy" width="757" height="561" loading="lazy"></span><span class="tag"><b>Rattler</b><span>Light jet fighter</span></span></button></li>
-        </ul></div>
-      </div>
-      <div class="stage era e1" aria-hidden="true"></div>
+<section class="rooms" id="rooms" aria-label="The nine rooms">
+  <div class="pin">
+    <h2 class="vh">From the living room to Area 51</h2>
+    <p class="count"><b>01</b>/09</p>
+    <div class="screen">
+          <figure class="on"><img src="img/room-salon.jpg" alt="Living room" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-cocina.jpg" alt="Kitchen" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-invernadero.jpg" alt="Winter garden" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-oval.jpg" alt="Oval office" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-biblioteca.jpg" alt="Library" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-area51.jpg" alt="Area 51" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-bunker.jpg" alt="War room" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-control69.jpg" alt="Mission control" width="1920" height="1080" loading="lazy"></figure>
+          <figure><img src="img/room-museo.jpg" alt="Museum hall" width="1920" height="1080" loading="lazy"></figure>
     </div>
-  </div>
-</section>
-
-<section class="rooms-sec" id="rooms">
-  <div class="wrap">
-    <div class="head"><h2 class="rv">From the living room to Area 51</h2></div>
-    <div class="rooms">
-      <figure class="room rv" data-clip tabindex="0" aria-label="Look around: Living room"><div class="frame"><img src="img/room-salon.jpg" alt="The living room" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-salon.mp4" type="video/mp4"></video></div><figcaption>Living room</figcaption></figure>
-      <figure class="room rv" style="--i:1" data-clip tabindex="0" aria-label="Look around: Kitchen"><div class="frame"><img src="img/room-cocina.jpg" alt="The kitchen" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-cocina.mp4" type="video/mp4"></video></div><figcaption>Kitchen</figcaption></figure>
-      <figure class="room rv" style="--i:2" data-clip tabindex="0" aria-label="Look around: Winter garden"><div class="frame"><img src="img/room-invernadero.jpg" alt="The winter garden" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-invernadero.mp4" type="video/mp4"></video></div><figcaption>Winter garden</figcaption></figure>
-      <figure class="room rv" style="--i:1" data-clip tabindex="0" aria-label="Look around: Oval office"><div class="frame"><img src="img/room-oval.jpg" alt="The oval office" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-oval.mp4" type="video/mp4"></video></div><figcaption>Oval office</figcaption></figure>
-      <figure class="room rv" style="--i:2" data-clip tabindex="0" aria-label="Look around: Library"><div class="frame"><img src="img/room-biblioteca.jpg" alt="The library" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-biblioteca.mp4" type="video/mp4"></video></div><figcaption>Library</figcaption></figure>
-      <figure class="room rv" data-clip tabindex="0" aria-label="Look around: Area 51"><div class="frame"><img src="img/room-area51.jpg" alt="Area 51" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-area51.mp4" type="video/mp4"></video></div><figcaption>Area 51</figcaption></figure>
-      <figure class="room rv" style="--i:1" data-clip tabindex="0" aria-label="Look around: War room"><div class="frame"><img src="img/room-bunker.jpg" alt="The war room" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-bunker.mp4" type="video/mp4"></video></div><figcaption>War room</figcaption></figure>
-      <figure class="room rv" style="--i:2" data-clip tabindex="0" aria-label="Look around: Mission control, 1969"><div class="frame"><img src="img/room-control69.jpg" alt="Mission control, 1969" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-control69.mp4" type="video/mp4"></video></div><figcaption>Mission control, 1969</figcaption></figure>
-      <figure class="room rv" style="--i:3" data-clip tabindex="0" aria-label="Look around: Museum hall"><div class="frame"><img src="img/room-museo.jpg" alt="The museum hall" width="768" height="432" loading="lazy"><video muted loop playsinline preload="none"><source src="img/room-museo.mp4" type="video/mp4"></video></div><figcaption>Museum hall</figcaption></figure>
-    </div>
+    <ol class="names"><li class=on>Living room</li><li>Kitchen</li><li>Winter garden</li><li>Oval office</li><li>Library</li><li>Area 51</li><li>War room</li><li>Mission control</li><li>Museum hall</li></ol>
   </div>
 </section>
 
 <section class="shop" id="workshop">
   <div class="wrap">
-    <div class="head"><h2 class="rv">Build it your way</h2></div>
+    <h2 class="rv">Build it your way</h2>
     <div class="sheet" data-sheet>
       <div class="pic">
         <img src="img/workshop.webp" alt="A Humpy on the workshop cutting mat, repainted blue and yellow, with a star decal, a number 7, skis, a four-blade propeller, a wind-up key and a pennant" width="1920" height="1200" loading="lazy">
@@ -353,75 +375,72 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
         <i class="dot" style="--x:36.3%;--y:51.3%;--i:0"></i><i class="dot" style="--x:42.5%;--y:29%;--i:1"></i><i class="dot" style="--x:55%;--y:16.9%;--i:2"></i><i class="dot" style="--x:64.4%;--y:28.1%;--i:3"></i><i class="dot" style="--x:74.4%;--y:30%;--i:4"></i><i class="dot" style="--x:75.6%;--y:48.8%;--i:5"></i><i class="dot" style="--x:55%;--y:83.8%;--i:6"></i>
       </div>
       <ul class="chips">
-        <li style="--l:22%;--t:62%;--a:-100% -50%;--i:0"><b>Propeller</b></li>
-        <li style="--l:22%;--t:31%;--a:-100% -50%;--i:1"><b>Guns</b></li>
-        <li style="--l:46%;--t:10%;--a:-100% -50%;--i:2"><b>Wings</b></li>
-        <li style="--l:68%;--t:12%;--a:-50% -100%;--i:3"><b>Pilot</b></li>
-        <li style="--l:84%;--t:27%;--a:0 -50%;--i:4"><b>Extras</b></li>
-        <li style="--l:84%;--t:52%;--a:0 -50%;--i:5"><b>Paint</b></li>
-        <li style="--l:66%;--t:86%;--a:0 -50%;--i:6"><b>Landing gear</b></li>
+        <li style="--l:22%;--t:62%;--a:-100% -50%;--i:0">Propeller</li>
+        <li style="--l:22%;--t:31%;--a:-100% -50%;--i:1">Guns</li>
+        <li style="--l:46%;--t:10%;--a:-100% -50%;--i:2">Wings</li>
+        <li style="--l:68%;--t:12%;--a:-50% -100%;--i:3">Pilot</li>
+        <li style="--l:84%;--t:27%;--a:0 -50%;--i:4">Extras</li>
+        <li style="--l:84%;--t:52%;--a:0 -50%;--i:5">Paint</li>
+        <li style="--l:66%;--t:86%;--a:0 -50%;--i:6">Landing gear</li>
       </ul>
     </div>
     <div class="looks">
-      <figure class="rv"><img src="img/workshop-rattler.webp" alt="A Rattler jet with a gold tail, a flame decal and a black pennant" width="900" height="562" loading="lazy"></figure>
-      <figure class="rv" style="--i:1"><img src="img/workshop-dr1.webp" alt="A Redwing triplane repainted white and blue" width="900" height="562" loading="lazy"></figure>
-      <figure class="rv" style="--i:2"><img src="img/workshop-p51.webp" alt="A Pony fighter with a die decal and the number 21" width="900" height="562" loading="lazy"></figure>
+      <figure><img src="img/workshop-rattler.webp" alt="A Rattler jet with a gold tail, a flame decal and a black pennant" width="900" height="562" loading="lazy"></figure>
+      <figure><img src="img/workshop-dr1.webp" alt="A Redwing triplane repainted white and blue" width="900" height="562" loading="lazy"></figure>
+      <figure><img src="img/workshop-p51.webp" alt="A Pony fighter with a die decal and the number 21" width="900" height="562" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
-<section class="back" id="modes">
-  <div class="wrap cols">
-    <div>
-      <h2 class="rv">Seven ways to play</h2>
-      <ul class="menu">
-        <li class="rv"><b>Campaign</b></li>
-        <li class="rv"><b>Flight challenges</b></li>
-        <li class="rv"><b>Duel</b></li>
-        <li class="rv"><b>Waves</b></li>
-        <li class="rv"><b>Battle royale</b></li>
-        <li class="rv"><b>Domination</b></li>
-        <li class="rv"><b>Free flight</b></li>
-      </ul>
-    </div>
-    <div>
-      <figure class="pic rv" style="--i:2"><img src="img/dogfight.jpg" alt="In-game picture: a green Swallow dives after a blue Seagull over the kitchen sink" width="1600" height="1200" loading="lazy"></figure>
-      <p class="pads rv">Toon, arcade or realistic flight. Keyboard, gamepad, touch or HOTAS.</p>
-    </div>
+<section class="modes" id="modes">
+  <div class="bg"><img class=on src="img/mode-campaign.jpg" alt="In-game picture: toy planes over the living room" width="1600" height="900" loading="lazy"><img src="img/mode-challenges.jpg" alt="" width="1600" height="900" loading="lazy"><img src="img/mode-duel.jpg" alt="" width="1600" height="900" loading="lazy"><img src="img/mode-waves.jpg" alt="" width="1600" height="900" loading="lazy"><img src="img/mode-royale.jpg" alt="" width="1600" height="900" loading="lazy"><img src="img/mode-domination.jpg" alt="" width="1600" height="900" loading="lazy"><img src="img/mode-free.jpg" alt="" width="1600" height="900" loading="lazy"></div>
+  <div class="wrap">
+    <h2 class="rv">Seven ways to play</h2>
+    <ul class="menu"><li><button type="button" class=on data-m="0">Campaign</button></li><li><button type="button" data-m="1">Flight challenges</button></li><li><button type="button" data-m="2">Duel</button></li><li><button type="button" data-m="3">Waves</button></li><li><button type="button" data-m="4">Battle royale</button></li><li><button type="button" data-m="5">Domination</button></li><li><button type="button" data-m="6">Free flight</button></li></ul>
+    <p class="pads">Keyboard, gamepad, touch or HOTAS.</p>
   </div>
 </section>
 </main>
 
-<section class="end wallpaper">
-  <div class="wrap cols">
-    <h2 class="rv">Cleared for takeoff soon</h2>
-    <a class="btn rv" style="--i:1" href="mailto:contact@loungeaces.com?subject=Tell%20me%20when%20Lounge%20Aces%20flies">Tell me when it flies</a>
+<section class="end">
+  <div class="wrap">
+    <div class="say"><h2>Cleared for takeoff</h2><a class="btn" href="mailto:contact@loungeaces.com?subject=Tell%20me%20when%20Lounge%20Aces%20flies">Tell me when it flies</a></div>
+    <div class="duck" aria-hidden="true"><img src="img/duck-tow.webp" alt="" width="589" height="277" loading="lazy"><i></i><b>Coming soon</b></div>
   </div>
 </section>
 <footer>
-  <div class="wrap">
-    <div class="name" aria-hidden="true">Lounge Aces</div>
-    <div class="fine"><span>© 2026 Lounge Aces</span><a href="mailto:contact@loungeaces.com">contact@loungeaces.com</a><span>All pictures are from the game.</span></div>
-  </div>
+  <div class="wrap fine"><span>© 2026 Lounge Aces</span><a href="mailto:contact@loungeaces.com">contact@loungeaces.com</a><span>All pictures are from the game.</span></div>
 </footer>
 
 <script>
 (function(){
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+
+  // cover: three layers drift apart a little with the pointer
+  var cover=$('.cover');
+  if(cover&&fine&&!reduce){
+    var tx=0,ty=0,cx=0,cy=0,run=false;
+    cover.addEventListener('pointermove',function(e){var r=cover.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;if(!run){run=true;requestAnimationFrame(step);}});
+    cover.addEventListener('pointerleave',function(){tx=ty=0;if(!run){run=true;requestAnimationFrame(step);}});
+    function step(){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;cover.style.setProperty('--px',cx.toFixed(4));cover.style.setProperty('--py',cy.toFixed(4));
+      if(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)requestAnimationFrame(step);else run=false;}
+  }
+
   // the Duckling: flies right to left with a little wander in height and depth,
   // banks into its turns (17 pre-rendered roll frames) and pitches with the climb
-  var tow=document.querySelector('.tow');
+  var tow=$('.tow');
   if(tow){
-    var hero=tow.parentNode,pl=tow.querySelector('.pl'),fr=pl.querySelectorAll('i'),ban=tow.querySelector('.ban'),ln=tow.querySelector('line'),side=hero.querySelector('.side');
+    var hero=tow.parentNode,pl=$('.pl',tow),fr=$$('i',pl),ban=$('.ban',tow),ln=$('line',tow);
     var T0=null,LOOP=26,FLY=22;
     function at(t,W,H){
       var u=t/FLY,x=W+180-(W+700)*u;
-      var y=H-side.offsetHeight-Math.max(52,H*.07)-18*Math.sin(t*.55+1)-9*Math.sin(t*1.3);
+      var y=H-Math.max(56,H*.072)-16*Math.sin(t*.55+1)-8*Math.sin(t*1.3);
       var d=1+.15*Math.sin(t*.5+.5);
       return [x,y,d];}
     function frame(now){
       if(T0===null)T0=now;var W=hero.clientWidth,H=hero.clientHeight,t=((now-T0)/1000+3)%LOOP;
-      var pw=Math.min(190,Math.max(112,W*.12));tow.style.setProperty('--pw',pw+'px');
+      var pw=Math.min(230,Math.max(120,W*.14));tow.style.setProperty('--pw',pw+'px');
       var p=at(t,W,H),a=at(t-.05,W,H),b=at(t+.05,W,H);
       var vx=(b[0]-a[0])/.1,vy=(b[1]-a[1])/.1;
       var pitch=Math.atan2(-vy,-vx);
@@ -436,40 +455,76 @@ footer .fine a{text-decoration:none;color:var(--paper);font-weight:600}
       if(!reduce)requestAnimationFrame(frame);}
     if(reduce){T0=0;frame(9000);}else requestAnimationFrame(frame);
   }
-  // the leaflet as an index: point at a name and its plane fills the frame
-  var stage=document.querySelector('.stage'),rows=[].slice.call(document.querySelectorAll('.kit'));
-  if(stage&&rows.length){
-    var figs=rows.map(function(li,n){
-      var era=li.closest('.era'),f=document.createElement('figure'),im=li.querySelector('img').cloneNode();
-      im.loading=n?'lazy':'eager';im.alt='';
-      f.innerHTML='<figcaption><b>'+li.querySelector('.tag b').textContent+'</b><span>'+li.querySelector('.tag span').textContent+'</span></figcaption>';
-      f.insertBefore(im,f.firstChild);f.dataset.era=era.className.match(/e\d/)[0];stage.appendChild(f);return f;});
-    var of=document.createElement('span');of.className='of';stage.appendChild(of);
-    var cur=-1;
-    function show(n){if(n===cur)return;cur=n;
-      rows.forEach(function(li,k){li.classList.toggle('on',k===n);});
-      figs.forEach(function(f,k){f.classList.toggle('on',k===n);});
-      stage.className='stage era '+figs[n].dataset.era;
-      of.textContent=rows[n].closest('.era').querySelector('h3').textContent;}
-    rows.forEach(function(li,n){var b=li.querySelector('button');
-      b.addEventListener('mouseenter',function(){show(n);});b.addEventListener('focus',function(){show(n);});b.addEventListener('click',function(){show(n);});});
-    show(0);
+
+  var hasIO='IntersectionObserver' in window;
+  function play(v){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+
+  // the reel plays while it is on screen
+  var reel=$('.reel');
+  if(reel){
+    if(reduce||!hasIO)reel.controls=true;
+    else new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(reel):reel.pause();});},{threshold:.3}).observe(reel);
   }
-  // clips and rooms: play on hover (mouse), tap (touch) or Enter/Space (keyboard)
-  var hover=matchMedia('(hover:hover)').matches;
-  document.querySelectorAll('[data-clip]').forEach(function(f){
-    var v=f.querySelector('video');
-    function on(){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});f.classList.add('play');}
-    function off(){v.pause();f.classList.remove('play');}
-    function toggle(){f.classList.contains('play')?off():on();}
-    if(hover){f.addEventListener('mouseenter',on);f.addEventListener('mouseleave',off);}
-    else f.addEventListener('click',toggle);
-    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
-  });
+
+  // hangar: arrows page through the planes; the pointer (or a tap) turns the one on screen
+  var track=$('.track');
+  if(track){
+    var deck=track.parentNode,slides=$$('.slide',track),prev=$('.arrow.prev'),next=$('.arrow.next'),pc=$('.ctl .count b'),cur=0;
+    function go(d){var n=Math.max(0,Math.min(slides.length-1,cur+d));track.scrollTo({left:slides[n].offsetLeft,behavior:reduce?'auto':'smooth'});}
+    prev.addEventListener('click',function(){go(-1);});next.addEventListener('click',function(){go(1);});
+    function mark(){prev.disabled=cur===0;next.disabled=cur===slides.length-1;pc.textContent=('0'+(cur+1)).slice(-2);deck.className='deck '+slides[cur].className.match(/e\d/)[0];slides.forEach(function(s,k){s.classList.toggle('on',k===cur);});}
+    slides.forEach(function(s){
+      var sp=$('.spin',s),img=$('img',sp),dir='img/spin/'+s.dataset.plane,src=dir+'.webp',f=0,state=0,timer=null,rt=null,waiting=[];
+      function rest(){clearTimeout(rt);rt=setTimeout(function(){var want=f,im=new Image();im.onload=function(){if(f===want){img.src=im.src;sp.classList.remove('live');}};im.src=dir+'/'+('0'+f).slice(-2)+'.webp';},170);}
+      function set(k){f=((k%24)+24)%24;sp.style.backgroundPosition=(f%6*20)+'% '+(Math.floor(f/6)*33.3333)+'%';sp.classList.add('live');rest();}
+      function load(cb){if(state===2){cb&&cb();return;}if(cb)waiting.push(cb);if(state===1)return;state=1;
+        var im=new Image();im.onload=function(){state=2;sp.style.setProperty('--sheet','url('+src+')');waiting.forEach(function(c){c();});waiting=[];};im.src=src;}
+      function turn(k){load(function(){var left=Math.abs(k),d=k>0?1:-1;clearInterval(timer);timer=setInterval(function(){set(f+d);if(--left<=0)clearInterval(timer);},50);});}
+      s._on=function(){load(function(){if(!reduce&&!s._seen){s._seen=true;set(f+8);turn(-8);}});};
+      if(fine){var u0=null,f0=0;
+        sp.addEventListener('pointerenter',function(){load();u0=null;});
+        sp.addEventListener('pointermove',function(e){if(state!==2)return;var r=sp.getBoundingClientRect(),u=(e.clientX-r.left)/r.width;
+          if(u0===null){u0=u;f0=f;clearInterval(timer);}var k=f0+Math.round((u-u0)*24);if(((k%24)+24)%24!==f)set(k);});
+      }
+      sp.addEventListener('click',function(){turn(6);});
+    });
+    if(hasIO){
+      var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cur=slides.indexOf(e.target);mark();e.target._on();}});},{root:track,threshold:.6});
+      slides.forEach(function(s){sio.observe(s);});}
+    mark();
+  }
+
+  // rooms: the section is tall, the frame is pinned, and scrolling walks through the house
+  var rooms=$('.rooms');
+  if(rooms){
+    var figs=$$('.screen figure',rooms),names=$$('.names li',rooms),strip=$('.names',rooms),cnt=$('.count b',rooms),now=-1,tick=false;
+    function hold(t){return t<.3?0:t>.7?1:(t-.3)/.4;}
+    function upd(){tick=false;var r=rooms.getBoundingClientRect(),vh=innerHeight;
+      if(r.bottom<0||r.top>vh)return;
+      var span=Math.max(1,r.height-vh),p=Math.min(1,Math.max(0,-r.top/span)),f=p*(figs.length-1),a=Math.floor(f),b=Math.min(figs.length-1,a+1),t=reduce?Math.round(f-a):hold(f-a),i=t>.5?b:a;
+      var x0=names[0].offsetLeft,xa=names[a].offsetLeft,xb=names[b].offsetLeft;
+      strip.style.transform='translate3d('+(x0-(xa+(xb-xa)*t)).toFixed(1)+'px,0,0)';
+      if(i!==now){now=i;
+        figs.forEach(function(fg,k){fg.classList.toggle('on',k===i);names[k].classList.toggle('on',k===i);
+          if(Math.abs(k-i)<=1)$('img',fg).loading='eager';});
+        cnt.textContent=('0'+(i+1)).slice(-2);}
+    }
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+    addEventListener('resize',upd);upd();
+  }
+
+  // modes: the name under the pointer brings its picture; left alone, the menu walks through itself
+  var menu=$$('.menu button'),bgs=$$('.modes .bg img'),mcur=0,hands=false,mt=null;
+  function mode(n){mcur=n;menu.forEach(function(m,k){m.classList.toggle('on',k===n);});bgs.forEach(function(g,k){g.classList.toggle('on',k===n);if(k===n||k===(n+1)%bgs.length)g.loading='eager';});}
+  menu.forEach(function(b,n){function on(){hands=true;clearInterval(mt);mode(n);}
+    b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('click',on);});
+  if(menu.length&&hasIO&&!reduce)new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(mt);
+    if(e.isIntersecting&&!hands)mt=setInterval(function(){mode((mcur+1)%menu.length);},2600);});},{threshold:.35}).observe($('.modes'));
+
   // entrances
-  var rv=[].slice.call(document.querySelectorAll('.rv,[data-sheet]'));
-  if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  var rv=$$('.rv,[data-sheet]');
+  if(hasIO&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.15});
     rv.forEach(function(el){io.observe(el);});
   }else rv.forEach(function(el){el.classList.add('in');});
 })();
