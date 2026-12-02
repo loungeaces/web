@@ -428,11 +428,38 @@ footer .fine a:hover{text-decoration:underline}
         H*p.y0+A*(p.a1*Math.sin(u*6.283*p.f1+p.p1)+.012*Math.sin(u*14.5+p.p2)),
         1+.17*Math.sin(u*6.283*p.f3+p.p3)];}
     function smooth(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
-    function chase(t){var p=P,lag=p.lag+.5*Math.sin(t*1.3+p.p4),q=lead(t-lag),m=smooth((t-p.tm)/p.T),th=m*6.2832;
-      q[1]+=A*.05*Math.sin(t*4.6+p.p5)*(1-Math.sin(m*3.1416));q[2]+=.1*Math.sin(t*2.9+p.p5);
-      if(p.kind==='loop'){q[0]+=-p.R*Math.sin(th)+p.R*1.1*Math.sin(m*3.1416);q[1]-=p.R*(1-Math.cos(th));}
-      else{q[1]-=p.R*.38*(1-Math.cos(th));q[2]+=.16*Math.sin(th);}
-      q[3]=p.kind==='roll'?th:0;return q;}
+    function clamp(x,a,b){return x<a?a:x>b?b:x;}
+    function wrap(a){while(a>3.1416)a-=6.2832;while(a<-3.1416)a+=6.2832;return a;}
+    function lv(t){var a=lead(t-.03),b=lead(t+.03);return [(b[0]-a[0])/.06,(b[1]-a[1])/.06,(b[2]-a[2])/.06];}
+    // the triplane: position, heading h (radians, screen axes), turn rate hr, speed v, depth z, bank, roll; mode 0 chase, 1 run-in, 2 loop, 3 barrel roll, 4 done
+    var F=null;
+    function fstart(){var p=P,q=lead(-p.lag),u=lv(-p.lag);
+      F={t:0,x:q[0],y:q[1],h:Math.atan2(u[1],u[0]),hr:0,v:Math.hypot(u[0],u[1]),z:q[2],vz:0,bank:0,roll:0,mode:0,acc:0,m0:0,y0:0};}
+    function fstep(dt){var f=F,p=P,T=f.t+dt,sL=p.sL,wob=fw*.32*Math.sin(T*.95+p.p4)+fw*.12*Math.sin(T*2.3+p.p1);f.t=T;
+      // the slot it holds, behind the Duckling on its own track, and a point further along that it steers for
+      var b=lead(T-p.lag),c=lead(T-p.lag+.55);b[1]+=wob;c[1]+=wob;
+      var along=(b[0]-f.x)*Math.cos(f.h)+(b[1]-f.y)*Math.sin(f.h),vw=sL*(1+clamp(along/(fw*1.1),-.4,1.6)),zt=b[2]+.12*Math.sin(T*1.6+p.p5),want=Math.atan2(c[1]-f.y,c[0]-f.x),hw;
+      if(f.mode===0&&T>p.tm&&f.x<W*.86)f.mode=p.kind==='loop'?1:3,f.m0=T,f.acc=0,f.h0=f.h;
+      if(f.mode===1){vw=p.vx;if(T-f.m0>.45){f.mode=2;f.y0=f.y;}}
+      if(f.mode===2){
+        // a real loop: nose up and over at a fixed radius, losing speed on the way up and gaining it back
+        vw=p.vx*(1-.28*clamp((f.y0-f.y)/(2*p.R),0,1));hw=f.v/p.R;f.acc+=f.hr*dt;
+        if(f.acc>6.2832-f.hr*f.hr/(2*p.aa)-.05){f.mode=4;}
+      }else{
+        var m=f.mode===3?(T-f.m0)/p.T:0;
+        hw=clamp(wrap(want-f.h)*2.6,-2.6,2.6);
+        // a barrel roll: the nose rises and falls back on one arc while the wings go all the way round
+        if(f.mode===3){if(m>=1){f.mode=4;f.roll=0;}else{var ph=m*6.2832;hw=.35*6.2832/p.T*Math.cos(ph)+8*wrap(f.h0+.4*wrap(3.1416-f.h0)+.35*Math.sin(ph)-f.h);zt+=.16*Math.sin(ph-1.2);f.roll=6.2832*(m-Math.sin(ph)/6.2832*.6);}}
+      }
+      f.hr+=clamp(hw-f.hr,-p.aa*dt,p.aa*dt);f.h+=f.hr*dt;
+      f.v+=clamp(clamp(vw,sL*.55,p.vx)-f.v,-p.ac*dt,p.ac*dt);
+      f.x+=Math.cos(f.h)*f.v*dt;f.y+=Math.sin(f.h)*f.v*dt;
+      // depth: a damped spring toward the Duckling's depth; the wings bank into each turn toward or away from the glass
+      var az=13*(zt-f.z)-6.5*f.vz;f.vz+=az*dt;f.z+=f.vz*dt;
+      f.bank+=clamp(clamp(-az*.42,-.75,.75)-f.bank,-4*dt,4*dt);}
+    function fpose(){var f=F,k=Math.round((f.bank+f.roll)/.2618);k=((k%24)+24)%24;
+      if(k!==fI.k){fI.k=k;fI.style.backgroundPosition=(k*100/23)+'% 0';}
+      foe.style.transform='translate3d('+f.x.toFixed(1)+'px,'+f.y.toFixed(1)+'px,0) rotate('+((f.h-3.1416)*57.296).toFixed(2)+'deg) scale('+f.z.toFixed(3)+')';}
     function pose(el,strip,n,mid,step,f,t,roll,gain){
       var a=f(t-.04),b=f(t+.04),c=f(t),vx=(b[0]-a[0])/.08,vy=(b[1]-a[1])/.08,dd=(b[2]-2*c[2]+a[2])/.0016;
       var bank=Math.max(-.5,Math.min(.5,-dd*(roll?9:6)))+(roll?c[3]:0),k=Math.round(bank/step)+mid;k=roll?((k%n)+n)%n:Math.max(0,Math.min(n-1,k));
@@ -443,16 +470,18 @@ footer .fine a:hover{text-decoration:underline}
       sky.style.setProperty('--pw',pw+'px');sky.style.setProperty('--fw',fw+'px');
       var D=7+W/460;
       P={t0:now,D:D,y0:nth?rnd(.26,.62):.24,a1:rnd(.05,.085),f1:rnd(.8,1.25),f3:rnd(.9,1.4),p0:rnd(0,6.28),p1:rnd(0,6.28),p2:rnd(0,6.28),p3:rnd(0,6.28),p4:rnd(0,6.28),p5:rnd(0,6.28),
-        lag:1.75+pw/500,kind:nth%2?'loop':'roll',tm:D*rnd(.42,.6),T:nth%2?1.5:1.05,R:Math.min(A*.17,pw*1.3)};
-      nth++;sky.classList.add('on');requestAnimationFrame(frame);}
+        lag:1.75+pw/500,kind:nth%2?'loop':'roll',T:1.25};
+      P.tm=P.kind==='loop'?D*rnd(.26,.34):D*rnd(.4,.52);P.sL=(W+pw*2.2)/D;P.vx=Math.max(P.sL*1.8,fw*2.4);P.R=fw*.72;P.ac=fw*3;P.aa=9;
+      fstart();nth++;sky.classList.add('on');requestAnimationFrame(frame);}
     function frame(now){
       var t=(now-P.t0)/1000;
-      if(t>P.D+P.lag+2.4||t<0){P=null;sky.classList.remove('on');setTimeout(wait,rnd(5000,9000));return;}
+      while(F.t<t-.004)fstep(1/120);
+      if(t<0||t>P.D+P.lag+9||(t>P.D+P.lag&&F.x<-fw)){P=null;sky.classList.remove('on');setTimeout(wait,rnd(5000,9000));return;}
       var p=pose(duck,dI,17,8,.06,lead,t,false,.85);
       var lg=.5+pw/900,q=lead(t-lg),q2=lead(t-lg-.1);
       ban.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]-17).toFixed(1)+'px,0) rotate('+(Math.atan2(q2[1]-q[1],q2[0]-q[0])*57.296).toFixed(2)+'deg) scale('+q[2].toFixed(3)+')';
       rope.setAttribute('x1',p[0]+pw*.42*p[2]);rope.setAttribute('y1',p[1]+pw*.02);rope.setAttribute('x2',q[0]);rope.setAttribute('y2',q[1]);
-      pose(foe,fI,24,0,.2618,chase,t,true,1);
+      fpose();
       requestAnimationFrame(frame);}
     function wait(){if(document.visibilityState==='visible')begin(performance.now());else setTimeout(wait,1500);}
     setTimeout(wait,900);
