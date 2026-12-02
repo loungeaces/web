@@ -319,7 +319,7 @@ footer .fine a:hover{text-decoration:underline}
 
 <main id="main">
 <section class="sizzle" aria-label="The game in motion">
-  <div class="film"><video class="reel" muted loop playsinline preload="none" poster="img/reel.jpg" width="1440" height="600"><source media="(max-width:700px)" src="img/reel-m.mp4" type="video/mp4"><source src="img/reel.mp4" type="video/mp4"></video><button type="button" class="arrow" aria-label="Pause the video"><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></div>
+  <div class="film"><video class="reel" muted loop playsinline preload="none" poster="img/reel.jpg" width="1440" height="600"><source media="(min-width:1500px)" src="img/reel-w.mp4" type="video/mp4"><source media="(max-width:700px)" src="img/reel-m.mp4" type="video/mp4"><source src="img/reel.mp4" type="video/mp4"></video><button type="button" class="arrow" aria-label="Pause the video"><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button></div>
   <h2><span>Your home is</span> <span>the war zone</span></h2>
 </section>
 
@@ -477,7 +477,7 @@ footer .fine a:hover{text-decoration:underline}
   // the reel plays while it is on screen
   var reel=$('.reel');
   if(reel){
-    if(window.matchMedia&&matchMedia('(max-width:700px)').matches)reel.poster='img/reel-m.jpg';
+    if(window.matchMedia){if(matchMedia('(max-width:700px)').matches)reel.poster='img/reel-m.jpg';else if(matchMedia('(min-width:1500px)').matches)reel.poster='img/reel-w.jpg';}
     var pb=$('.film .arrow'),held=reduce;
     function label(){var off=reel.paused;pb.classList.toggle('off',off);pb.setAttribute('aria-label',off?'Play the video':'Pause the video');}
     pb.addEventListener('click',function(){if(reel.paused){held=false;play(reel);}else{held=true;reel.pause();}});
