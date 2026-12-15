@@ -87,7 +87,7 @@ form.addEventListener('submit',async e=>{
     const response = await fetch(form.action,{
       method:'POST', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({email, language:document.documentElement.lang, consent:'launch-v1', website:form.elements.website.value}),
+      body: JSON.stringify({email, language:document.documentElement.lang, consent:'launch-v1', confirmation:'signup-v1', website:form.elements.website.value}),
       signal:controller.signal
     });
     if(response.status===422){issue('invalid');return}
@@ -142,6 +142,16 @@ for (const dialog of document.querySelectorAll('dialog')) {
   });
 }
 
+// The link in the confirmation email lands on the player. A first tap starts
+// playback when the browser requires a gesture for sound.
+function openTeaserLink() {
+  if (location.hash !== '#teaser') return;
+  page.hash = '';
+  try { history.replaceState(null,'',page); } catch {}
+  if (!cinema.open) playTeaser();
+}
+window.addEventListener('hashchange', openTeaserLink);
+openTeaserLink();
 const motion = matchMedia('(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine)');
 const photo = $('.still');
 function shift(x=0,y=0) {
