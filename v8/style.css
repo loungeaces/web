@@ -82,12 +82,44 @@ dialog::backdrop{background:#030e16bc;backdrop-filter:blur(8px)}
 .close{position:absolute;right:10px;top:10px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;z-index:1}
 .close:hover{color:var(--gold)}
 .close .icon{width:24px}
-#contact{width:min(90%,460px);padding:48px 34px 36px;text-align:center;box-shadow:0 25px 88px #01071288;border-radius:6px;border:1px solid #ffedc63d}
-#contact img{margin:auto}
-h2{font-size:clamp(24px,5vw,30px);margin:18px 0 10px;line-height:1.1;font-weight:400}
-#instruction{font-size:17px;max-width:31ch;margin:auto;text-wrap:balance}
-.mail{margin:26px auto 24px;min-height:51px;font-size:17px}
-.address{font-size:15px;color:#dddacf;user-select:all}
+#contact{
+  width:min(calc(100% - 32px),448px);max-width:100%;max-height:calc(100dvh - 28px);
+  padding:clamp(28px,5svh,42px) clamp(22px,6vw,42px) 20px;text-align:center;
+  box-shadow:0 25px 88px #01071288;border-radius:6px;border:1px solid #ffedc63d;
+  background:linear-gradient(155deg,#123039,#0b1c21 68%);overscroll-behavior:contain
+}
+.wings{width:90px;fill:currentColor;color:var(--paper);margin:0 auto 21px}
+h2{font-size:clamp(25px,6vw,32px);line-height:1.08;font-weight:400;text-wrap:balance}
+#instruction,#result{font-size:17px;max-width:30ch;margin:12px auto 0;text-wrap:balance;line-height:1.35;color:#f4ead8}
+#waitlist{margin:24px auto 0;text-align:left}
+#waitlist label{display:block;font-size:15px;letter-spacing:.015em;margin-bottom:7px}
+#email{
+  width:100%;font:17px/1.35 system-ui,sans-serif;padding:13px 15px;border-radius:4px;
+  color:var(--paper);background:#07171d;border:1px solid #fff1dc88;caret-color:var(--gold);
+  color-scheme:dark;appearance:none
+}
+#email:focus{border-color:var(--gold);outline:2px solid #ffcb5433;outline-offset:1px}
+#email[aria-invalid=true]{border-color:#ffb397}
+#waitlist .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+#problem{font-size:15px;color:#ffbd9f;line-height:1.35;margin-top:8px}
+#problem:empty{display:none}
+.mail{margin:22px auto 0;min-height:50px;min-width:55%;font-size:18px}
+.mail:disabled{opacity:.82;transform:none;cursor:progress}
+#thanks:focus{outline:none}
+.privacy{margin:21px auto 0;font:14px/1.4 system-ui,sans-serif;color:#d9dedb}
+.privacy summary{list-style:none;padding:9px 0;cursor:pointer;text-underline-offset:3px;text-decoration:underline;text-decoration-color:#fff1dc66}
+.privacy summary::-webkit-details-marker{display:none}
+.privacy a,.privacy summary:hover{color:var(--gold)}
+.privacy a{display:inline-block;padding:6px 0;overflow-wrap:anywhere}
+.privacy p{text-wrap:pretty}
+@media(max-height:520px){
+  #contact{padding-top:22px;padding-bottom:10px}
+  .wings{width:64px;margin-bottom:10px}
+  #instruction,#result{margin-top:7px}
+  #waitlist{margin-top:12px}
+  .mail{margin-top:14px;min-height:44px}
+  .privacy{margin-top:12px}
+}
 #cinema{background:#03090d;max-width:100%;max-height:100%;overflow:visible}
 #cinema::backdrop{background:#03090d}
 #cinema .close{top:auto;bottom:calc(100% + clamp(15px,2.7svh,32px));right:max(20px,calc(env(safe-area-inset-right) + 10px));border:1px solid #fff1dc88}

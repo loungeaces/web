@@ -10,8 +10,8 @@
   <meta property="og:description" content="Toy dogfights in your living room. Coming soon.">
   <meta property="og:image" content="https://loungeaces.com/v8/flight.jpg">
   <link rel="icon" type="image/svg+xml" href="v8/favicon.svg">
-  <link rel="stylesheet" href="v8/style.css">
-  <script src="v8/main.js" defer></script>
+  <link rel="stylesheet" href="v8/style.css?join=1">
+  <script src="v8/main.js?join=1" defer></script>
 </head>
 <body>
   <main>
@@ -52,14 +52,40 @@
   </main>
 
   <dialog id="contact" aria-labelledby="message" aria-describedby="instruction">
-    <button class="close" aria-label="Close" autofocus>
+    <button type="button" class="close" aria-label="Close">
       <svg class="icon" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg>
     </button>
-    <img src="v8/favicon.svg" width="38" height="38" alt="">
-    <h2 id="message" data-es="Aviso de lanzamiento">Launch notification</h2>
-    <p id="instruction" data-es="Envíanos un correo y te avisaremos cuando salga Lounge Aces.">Email us and we’ll let you know when Lounge Aces launches.</p>
-    <a class="mail" href="mailto:contact@loungeaces.com?subject=Lounge%20Aces" data-es="Abrir mi correo">Open my email app</a>
-    <p class="address">contact@loungeaces.com</p>
+    <svg class="wings" viewBox="0 0 124 48" aria-hidden="true">
+      <g fill="currentColor"><use href="#wing"/><use href="#wing" transform="translate(124) scale(-1 1)"/></g>
+      <circle cx="62" cy="22" r="21"/>
+      <circle cx="62" cy="22" r="18" fill="#28467a"/>
+      <circle cx="62" cy="22" r="12" fill="#fff2db"/>
+      <circle cx="62" cy="22" r="7" fill="#e34129"/>
+    </svg>
+    <div id="signup">
+      <h2 id="message" data-es="Lista de espera">Join the waitlist</h2>
+      <p id="instruction" data-es="Te enviaremos un solo correo cuando salga Lounge Aces.">We’ll send you one email when Lounge Aces launches.</p>
+      <form id="waitlist" method="post" action="https://lounge-aces-waitlist.jorge-m-1879.chatgpt.site/join" novalidate>
+        <label for="email" data-es="Correo electrónico">Email address</label>
+        <input type="email" name="email" id="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" autofocus required aria-describedby="problem" dir="ltr">
+        <label class="trap" aria-hidden="true">Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
+        <p id="problem" role="alert"></p>
+        <button type="submit" class="mail">
+          <span data-es="Avísame">Notify me</span>
+          <span hidden data-es="Guardando…">Joining…</span>
+        </button>
+      </form>
+    </div>
+    <div id="confirmed" hidden>
+      <h2 id="thanks" tabindex="-1" data-es="Ya estás en la lista">You’re on the list</h2>
+      <p id="result" data-es="Te avisaremos por correo cuando salga Lounge Aces.">We’ll email you when Lounge Aces launches.</p>
+      <button type="button" class="mail done" data-es="Cerrar">Close</button>
+    </div>
+    <details class="privacy">
+      <summary data-es="Privacidad y baja">Privacy and removal</summary>
+      <p data-es="Lounge Aces guardará tu correo, idioma y fecha de alta para enviarte el aviso de lanzamiento. Puedes retirar tu consentimiento o pedir acceso, corrección o borrado escribiendo a">Lounge Aces will store your email, language and signup date for the launch notice. To withdraw consent or request access, a correction or deletion, email</p>
+      <a href="mailto:contact@loungeaces.com">contact@loungeaces.com</a>
+    </details>
   </dialog>
   <dialog id="cinema" aria-label="Lounge Aces · Teaser" aria-describedby="description">
     <button class="close" aria-label="Close" autofocus>

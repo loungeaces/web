@@ -13,7 +13,6 @@ function translate(lang) {
   for(const button of controls) button.setAttribute('aria-pressed',button.lang===lang);
   for(const close of document.querySelectorAll('.close')) close.setAttribute('aria-label',es?'Cerrar':'Close');
   $('.language').setAttribute('aria-label',es?'Idioma':'Language');
-  $('.mail').href = 'mailto:contact@loungeaces.com?subject='+encodeURIComponent(es?'Avísame cuando salga Lounge Aces':'Let me know when Lounge Aces launches');
 }
 const requested = page.searchParams.get('lang');
 translate(requested === 'es' ? 'es' : 'en');
@@ -25,7 +24,86 @@ for (const button of controls) button.onclick = () => {
 
 const cinema = $('#cinema');
 const film = $('video');
-$('.notify').onclick = () => $('#contact').showModal();
+const contact = $('#contact');
+const form = $('#waitlist');
+const field = $('#email');
+const submit = form.querySelector('button');
+const note = $('#problem');
+let saving = false;
+function busy(working) {
+  saving = working;
+  field.readOnly = submit.disabled = working;
+  form.setAttribute('aria-busy', String(working));
+  submit.children[0].hidden = working;
+  submit.children[1].hidden = !working;
+}
+function showState(done) {
+  $('#signup').hidden = done;
+  $('#confirmed').hidden = !done;
+  contact.setAttribute('aria-labelledby', done ? 'thanks' : 'message');
+  contact.setAttribute('aria-describedby', done ? 'result' : 'instruction');
+  $('.privacy').open = false;
+  note.textContent = '';
+  field.removeAttribute('aria-invalid');
+  contact.scrollTop = 0;
+}
+function issue(reason) {
+  const es = document.documentElement.lang === 'es';
+  if(reason === 'invalid'){
+    note.textContent = es ? 'Revisa la dirección de correo.' : 'Check your email address.';
+    field.setAttribute('aria-invalid','true');
+    field.focus();
+  } else if (reason === 'limit') {
+    note.textContent = es ? 'Demasiados intentos. Prueba en unos minutos.' : 'Too many attempts. Please try again in a few minutes.';
+  } else {
+    note.textContent = es ? 'No pudimos confirmar el alta. Vuelve a intentarlo.' : 'We couldn’t confirm your signup. Please try again.';
+  }
+}
+$('.notify').onclick = () => {
+  contact.showModal();
+  if (!$('#signup').hidden && !saving) field.focus();
+};
+$('.done').onclick = () => contact.close();
+contact.addEventListener('close', () => {
+  if (!saving) { form.reset(); showState(false); }
+});
+field.addEventListener('input', () => {
+  note.textContent = '';
+  field.removeAttribute('aria-invalid');
+});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(saving)return;
+  const email=field.value.trim();
+  if(!email || !field.validity.valid || !/^[^@\s]+@[^@\s]+\.[a-z]{2,63}$/i.test(email) || email.includes('..') || email.startsWith('.') || email.includes('.@')){
+    issue('invalid');
+    return;
+  }
+  note.textContent = '';
+  busy(true);
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(),15000);
+  try{
+    const response = await fetch(form.action,{
+      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email, language:document.documentElement.lang, consent:'launch-v1', website:form.elements.website.value}),
+      signal:controller.signal
+    });
+    if(response.status===422){issue('invalid');return}
+    if(response.status===429){issue('limit');return}
+    if(!response.ok || (await response.json()).ok!==true)throw Error('signup');
+    form.reset();
+    showState(true);
+    if(contact.open)$('#thanks').focus({preventScroll:true});
+  }catch{
+    issue('error');
+  }finally{
+    clearTimeout(timeout);
+    busy(false);
+    if(!contact.open && !$('#signup').hidden){form.reset();showState(false)}
+  }
+});
 const retry = $('.retry');
 function playTeaser(){
   const recovering = !!film.error;
