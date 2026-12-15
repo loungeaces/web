@@ -90,7 +90,7 @@ dialog::backdrop{background:#030e16bc;backdrop-filter:blur(8px)}
 }
 .wings{width:90px;fill:currentColor;color:var(--paper);margin:0 auto 21px}
 h2{font-size:clamp(25px,6vw,32px);line-height:1.08;font-weight:400;text-wrap:balance}
-#instruction,#result{font-size:17px;max-width:30ch;margin:12px auto 0;text-wrap:balance;line-height:1.35;color:#f4ead8}
+#instruction,#result,#leave-info{font-size:17px;max-width:30ch;margin:12px auto 0;text-wrap:balance;line-height:1.35;color:#f4ead8}
 #waitlist{margin:24px auto 0;text-align:left}
 #waitlist label{display:block;font-size:15px;letter-spacing:.015em;margin-bottom:7px}
 #email{
@@ -105,7 +105,7 @@ h2{font-size:clamp(25px,6vw,32px);line-height:1.08;font-weight:400;text-wrap:bal
 #problem:empty{display:none}
 .mail{margin:22px auto 0;min-height:50px;min-width:55%;font-size:18px}
 .mail:disabled{opacity:.82;transform:none;cursor:progress}
-#thanks:focus{outline:none}
+#thanks:focus,#leave-title:focus{outline:none}
 .privacy{margin:21px auto 0;font:14px/1.4 system-ui,sans-serif;color:#d9dedb}
 .privacy summary{list-style:none;padding:9px 0;cursor:pointer;text-underline-offset:3px;text-decoration:underline;text-decoration-color:#fff1dc66}
 .privacy summary::-webkit-details-marker{display:none}

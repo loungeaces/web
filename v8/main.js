@@ -65,12 +65,28 @@ $('.notify').onclick = () => {
 };
 $('.done').onclick = () => contact.close();
 contact.addEventListener('close', () => {
+  $('#leave').hidden = true;
+  $('#leave-action').onclick = null;
+  $('#leave-action').disabled = false;
   if (!saving) { form.reset(); showState(false); }
 });
 field.addEventListener('input', () => {
   note.textContent = '';
   field.removeAttribute('aria-invalid');
 });
+async function postWaitlist(data){
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(),30000);
+  try{
+    const response = await fetch(form.action,{
+      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},
+      body:JSON.stringify(data), signal:controller.signal
+    });
+    if(!response.ok)throw Error('waitlist');
+    return await response.json();
+  }finally{clearTimeout(timeout)}
+}
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(saving)return;
@@ -81,29 +97,56 @@ form.addEventListener('submit',async e=>{
   }
   note.textContent = '';
   busy(true);
-  const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(),15000);
   try{
-    const response = await fetch(form.action,{
-      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({email, language:document.documentElement.lang, consent:'launch-v1', confirmation:'signup-v1', website:form.elements.website.value}),
-      signal:controller.signal
-    });
-    if(response.status===422){issue('invalid');return}
-    if(response.status===429){issue('limit');return}
-    if(!response.ok || (await response.json()).ok!==true)throw Error('signup');
+    const result = await postWaitlist({email, language:document.documentElement.lang, consent:'launch-v1', confirmation:'signup-v1', website:form.elements.website.value});
+    if(result.ok!==true){issue(result.reason);return}
     form.reset();
     showState(true);
     if(contact.open)$('#thanks').focus({preventScroll:true});
   }catch{
     issue('error');
   }finally{
-    clearTimeout(timeout);
     busy(false);
     if(!contact.open && !$('#signup').hidden){form.reset();showState(false)}
   }
 });
+// Visiting a link alone never removes an address. The reference stays in the
+// fragment until we read it, so it isn't sent to the static host or the teaser.
+function showRemoval(){
+  const match=location.hash.match(/^#leave=([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/);
+  if(!match||saving)return;
+  const es=document.documentElement.lang==='es';
+  const heading=$('#leave-title'), info=$('#leave-info'), action=$('#leave-action');
+  page.hash='';
+  try{history.replaceState(null,'',page)}catch{}
+  $('#signup').hidden=$('#confirmed').hidden=true;
+  $('#leave').hidden=false;
+  contact.setAttribute('aria-labelledby','leave-title');
+  contact.setAttribute('aria-describedby','leave-info');
+  heading.textContent=es?'¿Quieres darte de baja?':'Leave the waitlist?';
+  info.textContent=es?'Si confirmas, eliminaremos tu correo y no te enviaremos el aviso de lanzamiento.':'Confirm to remove your email. You won’t receive the launch notice.';
+  action.textContent=es?'Darme de baja':'Leave the waitlist';
+  action.disabled=false;
+  action.onclick=async function removeAddress(){
+    action.disabled=true;
+    try{
+      const result=await postWaitlist({action:'leave',ticket:match[1]});
+      if(action.onclick!==removeAddress)return;
+      if(!result.ok)throw Error('leave');
+      heading.textContent=es?'Ya estás fuera de la lista':'You’re off the list';
+      info.textContent=es?'No recibirás el aviso de lanzamiento.':'You won’t receive the launch notice.';
+      action.textContent=es?'Cerrar':'Close';
+      action.onclick=()=>contact.close();
+      heading.focus();
+    }catch{
+      if(action.onclick===removeAddress)info.textContent=es?'No pudimos confirmar la baja. Inténtalo otra vez.':'We couldn’t confirm your removal. Please try again.';
+    }finally{action.disabled=false}
+  };
+  if(!contact.open)contact.showModal();
+  heading.focus();
+}
+window.addEventListener('hashchange',showRemoval);
+showRemoval();
 const retry = $('.retry');
 function playTeaser(){
   const recovering = !!film.error;

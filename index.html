@@ -10,8 +10,8 @@
   <meta property="og:description" content="Toy dogfights in your living room. Coming soon.">
   <meta property="og:image" content="https://loungeaces.com/v8/flight.jpg">
   <link rel="icon" type="image/svg+xml" href="v8/favicon.svg">
-  <link rel="stylesheet" href="v8/style.css?join=1">
-  <script src="v8/main.js?join=2" defer></script>
+  <link rel="stylesheet" href="v8/style.css?join=3">
+  <script src="v8/main.js?join=3" defer></script>
 </head>
 <body>
   <main>
@@ -65,7 +65,7 @@
     <div id="signup">
       <h2 id="message" data-es="Lista de espera">Join the waitlist</h2>
       <p id="instruction" data-es="Te avisaremos por correo el día del lanzamiento de Lounge Aces.">We’ll email you on the day Lounge Aces launches.</p>
-      <form id="waitlist" method="post" action="https://lounge-aces-waitlist.jorge-m-1879.chatgpt.site/join" novalidate>
+      <form id="waitlist" method="post" action="https://script.google.com/macros/s/AKfycbwkqe9ZyR0bFoTIWZt4IsOXUoYmBXopB7_jWFyo10NvuEtk9C0Se7SNpQlGcsLBrLspyg/exec" novalidate>
         <label for="email" data-es="Correo electrónico">Email address</label>
         <input type="email" name="email" id="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" autofocus required aria-describedby="problem" dir="ltr">
         <label class="trap" aria-hidden="true">Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
@@ -80,6 +80,11 @@
       <h2 id="thanks" tabindex="-1" data-es="Ya estás en la lista">You’re on the list</h2>
       <p id="result" data-es="Te avisaremos por correo cuando salga Lounge Aces.">We’ll email you when Lounge Aces launches.</p>
       <button type="button" class="mail done" data-es="Cerrar">Close</button>
+    </div>
+    <div id="leave" hidden>
+      <h2 id="leave-title" tabindex="-1"></h2>
+      <p id="leave-info" aria-live="polite"></p>
+      <button type="button" class="mail" id="leave-action"></button>
     </div>
     <details class="privacy">
       <summary data-es="Privacidad y baja">Privacy and removal</summary>
