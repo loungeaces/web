@@ -30,6 +30,7 @@ const field = $('#email');
 const submit = form.querySelector('button');
 const note = $('#problem');
 let saving = false;
+let activeRemoval = null;
 function busy(working) {
   saving = working;
   field.readOnly = submit.disabled = working;
@@ -65,6 +66,7 @@ $('.notify').onclick = () => {
 };
 $('.done').onclick = () => contact.close();
 contact.addEventListener('close', () => {
+  activeRemoval = null;
   $('#leave').hidden = true;
   $('#leave-action').onclick = null;
   $('#leave-action').disabled = false;
@@ -113,8 +115,9 @@ form.addEventListener('submit',async e=>{
 // Visiting a link alone never removes an address. The reference stays in the
 // fragment until we read it, so it isn't sent to the static host or the teaser.
 function showRemoval(){
-  const match=location.hash.match(/^#leave=([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/);
-  if(!match||saving)return;
+  if(!location.hash.startsWith('#leave=')||saving)return;
+  const ticket=location.hash.slice('#leave='.length);
+  const session=activeRemoval={};
   const es=document.documentElement.lang==='es';
   const heading=$('#leave-title'), info=$('#leave-info'), action=$('#leave-action');
   page.hash='';
@@ -123,25 +126,54 @@ function showRemoval(){
   $('#leave').hidden=false;
   contact.setAttribute('aria-labelledby','leave-title');
   contact.setAttribute('aria-describedby','leave-info');
-  heading.textContent=es?'¿Quieres darte de baja?':'Leave the waitlist?';
-  info.textContent=es?'Si confirmas, eliminaremos tu correo y no te enviaremos el aviso de lanzamiento.':'Confirm to remove your email. You won’t receive the launch notice.';
-  action.textContent=es?'Darme de baja':'Leave the waitlist';
-  action.disabled=false;
-  action.onclick=async function removeAddress(){
-    action.disabled=true;
+  function display(title,message,label,onClick){
+    heading.textContent=title;
+    info.textContent=message;
+    action.textContent=label;
+    action.hidden=!label;
+    action.disabled=false;
+    action.onclick=onClick;
+    if(contact.open)heading.focus();
+  }
+  function finish(title,message){
+    display(title,message,es?'Cerrar':'Close',()=>contact.close());
+  }
+  function invalidLink(){
+    finish(es?'Este enlace de baja ya no es válido':'This unsubscribe link is no longer valid',
+      es?'Si te has vuelto a apuntar, usa el enlace del último correo de confirmación.':'If you signed up again, use the link in your latest confirmation email.');
+  }
+  async function requestRemoval(confirm){
+    if(activeRemoval!==session)return;
+    if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(ticket))return invalidLink();
+    if(confirm){
+      action.disabled=true;
+      action.textContent=es?'Procesando…':'Removing…';
+    }else{
+      display(es?'Comprobando el enlace…':'Checking your link…','','',null);
+    }
     try{
-      const result=await postWaitlist({action:'leave',ticket:match[1]});
-      if(action.onclick!==removeAddress)return;
-      if(!result.ok)throw Error('leave');
-      heading.textContent=es?'Ya estás fuera de la lista':'You’re off the list';
-      info.textContent=es?'No recibirás el aviso de lanzamiento.':'You won’t receive the launch notice.';
-      action.textContent=es?'Cerrar':'Close';
-      action.onclick=()=>contact.close();
-      heading.focus();
+      const result=await postWaitlist({action:confirm?'leave':'check-leave',ticket});
+      if(activeRemoval!==session)return;
+      if(result.reason==='invalid-link')return invalidLink();
+      if(result.ok!==true)throw Error('leave');
+      if(!confirm){
+        display(es?'¿Quieres darte de baja?':'Leave the waitlist?',
+          es?'Si confirmas, eliminaremos tu correo y no te enviaremos el aviso de lanzamiento.':'Confirm to remove your email. You won’t receive the launch notice.',
+          es?'Darme de baja':'Leave the waitlist',()=>requestRemoval(true));
+        return;
+      }
+      finish(es?'Ya estás fuera de la lista':'You’re off the list',
+        es?'No recibirás el aviso de lanzamiento.':'You won’t receive the launch notice.');
     }catch{
-      if(action.onclick===removeAddress)info.textContent=es?'No pudimos confirmar la baja. Inténtalo otra vez.':'We couldn’t confirm your removal. Please try again.';
-    }finally{action.disabled=false}
-  };
+      if(activeRemoval!==session)return;
+      const error=confirm
+        ? (es?'No pudimos confirmar la baja':'We couldn’t confirm your removal')
+        : (es?'No pudimos comprobar el enlace':'We couldn’t check your link');
+      display(error,es?'Comprueba tu conexión e inténtalo de nuevo.':'Check your connection and try again.',
+        es?'Reintentar':'Try again',()=>requestRemoval(false));
+    }
+  }
+  requestRemoval(false);
   if(!contact.open)contact.showModal();
   heading.focus();
 }
